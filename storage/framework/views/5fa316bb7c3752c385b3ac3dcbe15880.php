@@ -422,36 +422,156 @@
                 </div>
 
                 <!-- Milestones -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4"><?php echo e(__('Milestones')); ?></h2>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5" x-data="milestoneSection()">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white"><?php echo e(__('Milestones')); ?></h2>
+                        <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('update', $project)): ?>
+                            <button @click="showAddForm = !showAddForm"
+                                class="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400">
+                                <i class="bi bi-plus-circle mr-1"></i>
+                                <?php echo e(__('ເພີ່ມ Milestone')); ?>
 
-                    <div class="space-y-3">
-                        <?php $__empty_1 = true; $__currentLoopData = $project->milestones->take(5); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $milestone): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                            <div class="flex items-start gap-3">
-                                <div class="flex-shrink-0 mt-1">
-                                    <?php if($milestone->status === 'completed'): ?>
-                                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd" />
-                                        </svg>
-                                    <?php else: ?>
-                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full"></div>
-                                    <?php endif; ?>
+                            </button>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Add Milestone Form -->
+                    <div x-show="showAddForm" x-cloak class="mb-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <form @submit.prevent="submitMilestone()">
+                            <div class="space-y-3">
+                                <input type="text" x-model="newMilestone.name"
+                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white"
+                                    placeholder="<?php echo e(__('ຊື່ Milestone')); ?>" required>
+
+                                <textarea x-model="newMilestone.description"
+                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white"
+                                    rows="2" placeholder="<?php echo e(__('ລາຍລະອຽດ')); ?>"></textarea>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="date" x-model="newMilestone.due_date"
+                                        class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white"
+                                        required>
+
+                                    <select x-model="newMilestone.status"
+                                        class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white">
+                                        <option value="pending"><?php echo e(__('Pending')); ?></option>
+                                        <option value="in_progress"><?php echo e(__('In Progress')); ?></option>
+                                        <option value="completed"><?php echo e(__('Completed')); ?></option>
+                                    </select>
                                 </div>
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-900 dark:text-white"><?php echo e($milestone->name); ?>
 
-                                    </p>
-                                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                                        <?php echo e($milestone->due_date->format('d/m/Y')); ?>
+                                <div class="flex gap-2">
+                                    <button type="submit" :disabled="submitting"
+                                        class="px-4 py-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 text-white text-sm rounded-lg">
+                                        <span x-show="!submitting"><?php echo e(__('ບັນທຶກ')); ?></span>
+                                        <span x-show="submitting"><?php echo e(__('ກຳລັງສົ່ງ')); ?>...</span>
+                                    </button>
+                                    <button type="button" @click="cancelAddForm()"
+                                        class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg">
+                                        <?php echo e(__('ຍົກເລີກ')); ?>
 
-                                    </p>
+                                    </button>
                                 </div>
                             </div>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                            <p class="text-sm text-gray-500 text-center py-4"><?php echo e(__('ຍັງບໍ່ມີ milestones')); ?></p>
-                        <?php endif; ?>
+                        </form>
+                    </div>
+
+                    <!-- Milestones List -->
+                    <div class="space-y-3">
+                        <template x-for="milestone in milestones" :key="milestone.id">
+                            <div class="group hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded-lg transition-colors">
+                                <!-- Edit Mode -->
+                                <div x-show="editingMilestoneId === milestone.id" class="space-y-2">
+                                    <input type="text" x-model="editMilestoneData.name"
+                                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-600 dark:text-white">
+                                    <textarea x-model="editMilestoneData.description"
+                                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-600 dark:text-white"
+                                        rows="2"></textarea>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <input type="date" x-model="editMilestoneData.due_date"
+                                            class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-600 dark:text-white">
+                                        <select x-model="editMilestoneData.status"
+                                            class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm dark:bg-gray-600 dark:text-white">
+                                            <option value="pending">Pending</option>
+                                            <option value="in_progress">In Progress</option>
+                                            <option value="completed">Completed</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button @click="updateMilestone(milestone.id)"
+                                            class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-md">
+                                            <?php echo e(__('ບັນທຶກ')); ?>
+
+                                        </button>
+                                        <button @click="cancelEdit()"
+                                            class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-xs rounded-md">
+                                            <?php echo e(__('ຍົກເລີກ')); ?>
+
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- View Mode -->
+                                <div x-show="editingMilestoneId !== milestone.id" class="flex items-start gap-3">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <template x-if="milestone.status === 'completed'">
+                                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                        </template>
+                                        <template x-if="milestone.status !== 'completed'">
+                                            <div class="w-5 h-5 border-2 border-gray-300 dark:border-gray-500 rounded-full"></div>
+                                        </template>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between">
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white"
+                                                    x-text="milestone.name"></p>
+                                                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1"
+                                                    x-text="formatDate(milestone.due_date)"></p>
+                                                <template x-if="milestone.description">
+                                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"
+                                                        x-text="milestone.description"></p>
+                                                </template>
+                                                <template x-if="milestone.completion_percentage > 0">
+                                                    <div class="mt-2">
+                                                        <div class="flex items-center gap-2">
+                                                            <div class="flex-1 bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
+                                                                <div class="bg-primary-600 h-1.5 rounded-full transition-all"
+                                                                    :style="`width: ${milestone.completion_percentage}%`"></div>
+                                                            </div>
+                                                            <span class="text-xs text-gray-600 dark:text-gray-400"
+                                                                x-text="`${milestone.completion_percentage}%`"></span>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                            <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('update', $project)): ?>
+                                                <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                    <button @click="editMilestone(milestone)"
+                                                        class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button @click="deleteMilestone(milestone.id)"
+                                                        class="text-xs text-red-600 hover:text-red-700 dark:text-red-400">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Empty State -->
+                        <div x-show="milestones.length === 0" class="text-center text-gray-500 py-4">
+                            <?php echo e(__('ຍັງບໍ່ມີ milestones')); ?>
+
+                        </div>
                     </div>
                 </div>
             </div>
@@ -597,6 +717,151 @@
                     } catch (error) {
                         console.error('Error:', error);
                         alert('ເກີດຂໍ້ຜິດພາດໃນການລຶບຄຳຄິດເຫັນ');
+                    }
+                }
+            }
+        }
+
+        // Milestone Section Alpine Component
+        function milestoneSection() {
+            return {
+                milestones: <?php echo json_encode($project->milestones, 15, 512) ?>,
+                showAddForm: false,
+                submitting: false,
+                editingMilestoneId: null,
+                editMilestoneData: {},
+                newMilestone: {
+                    name: '',
+                    description: '',
+                    due_date: '',
+                    status: 'pending',
+                    completion_percentage: 0
+                },
+
+                init() {
+                    // Sort milestones by due date
+                    this.milestones.sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
+                },
+
+                formatDate(dateString) {
+                    if (!dateString) return '';
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('lo-LA', { day: 'numeric', month: 'short', year: 'numeric' });
+                },
+
+                async submitMilestone() {
+                    if (!this.newMilestone.name.trim() || this.submitting) return;
+
+                    this.submitting = true;
+
+                    try {
+                        const response = await fetch('<?php echo e(route("projects.milestones.store", $project)); ?>', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '<?php echo e(csrf_token()); ?>',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(this.newMilestone)
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            this.milestones.push(data.milestone);
+                            this.milestones.sort((a, b) => new Date(a.due_date) - new Date(b.due_date));
+                            this.cancelAddForm();
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດເພີ່ມ Milestone ໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການເພີ່ມ Milestone');
+                    } finally {
+                        this.submitting = false;
+                    }
+                },
+
+                cancelAddForm() {
+                    this.showAddForm = false;
+                    this.newMilestone = {
+                        name: '',
+                        description: '',
+                        due_date: '',
+                        status: 'pending',
+                        completion_percentage: 0
+                    };
+                },
+
+                editMilestone(milestone) {
+                    this.editingMilestoneId = milestone.id;
+                    this.editMilestoneData = {
+                        name: milestone.name,
+                        description: milestone.description || '',
+                        due_date: milestone.due_date,
+                        status: milestone.status,
+                        completion_percentage: milestone.completion_percentage || 0
+                    };
+                },
+
+                cancelEdit() {
+                    this.editingMilestoneId = null;
+                    this.editMilestoneData = {};
+                },
+
+                async updateMilestone(milestoneId) {
+                    if (!this.editMilestoneData.name.trim()) return;
+
+                    try {
+                        const response = await fetch(`<?php echo e(route("projects.milestones.index", $project)); ?>/${milestoneId}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '<?php echo e(csrf_token()); ?>',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(this.editMilestoneData)
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            const index = this.milestones.findIndex(m => m.id === milestoneId);
+                            if (index !== -1) {
+                                this.milestones[index] = data.milestone;
+                            }
+                            this.cancelEdit();
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດອັບເດດ Milestone ໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດ Milestone');
+                    }
+                },
+
+                async deleteMilestone(milestoneId) {
+                    if (!confirm('ຕ້ອງການລຶບ Milestone ນີ້ບໍ່?')) return;
+
+                    try {
+                        const response = await fetch(`<?php echo e(route("projects.milestones.index", $project)); ?>/${milestoneId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': '<?php echo e(csrf_token()); ?>',
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            this.milestones = this.milestones.filter(m => m.id !== milestoneId);
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດລຶບ Milestone ໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການລຶບ Milestone');
                     }
                 }
             }

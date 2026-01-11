@@ -9,27 +9,26 @@ use Illuminate\Http\Request;
 class ProjectMilestoneController extends Controller
 {
     /**
-     * Display milestones for a project
+     * Display a listing of milestones for a project
      */
     public function index(Project $project)
     {
         $milestones = $project->milestones()
-            ->orderBy('sort_order')
             ->orderBy('due_date')
             ->get();
 
-        $stats = [
-            'total_milestones' => $milestones->count(),
-            'completed_milestones' => $milestones->where('status', 'completed')->count(),
-            'overdue_milestones' => $milestones->where('status', '!=', 'completed')
-                ->where('due_date', '<', now())->count(),
-        ];
+        if (request()->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestones' => $milestones,
+            ]);
+        }
 
-        return view('projects.milestones.index', compact('project', 'milestones', 'stats'));
+        return view('projects.milestones.index', compact('project', 'milestones'));
     }
 
     /**
-     * Store a new milestone
+     * Store a newly created milestone
      */
     public function store(Request $request, Project $project)
     {
@@ -38,60 +37,89 @@ class ProjectMilestoneController extends Controller
             'description' => 'nullable|string',
             'deliverables' => 'nullable|string',
             'due_date' => 'required|date',
-            'status' => 'required|in:not_started,in_progress,completed,delayed',
-            'sort_order' => 'nullable|integer|min:0',
+            'status' => 'required|in:pending,in_progress,completed,cancelled',
+            'completion_percentage' => 'nullable|integer|min:0|max:100',
+            'notes' => 'nullable|string',
         ]);
 
-        $validated['project_id'] = $project->id;
+        $milestone = $project->milestones()->create($validated);
 
-        // Auto-set sort_order if not provided
-        if (!isset($validated['sort_order'])) {
-            $validated['sort_order'] = $project->milestones()->max('sort_order') + 1;
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestone' => $milestone,
+                'message' => t('Milestone created successfully'),
+            ]);
         }
 
-        ProjectMilestone::create($validated);
-
-        return back()->with('success', 'ສ້າງ Milestone ສຳເລັດ!');
+        return back()->with('success', t('Milestone created successfully'));
     }
 
     /**
-     * Update milestone
+     * Display the specified milestone
+     */
+    public function show(Project $project, ProjectMilestone $milestone)
+    {
+        $milestone->load(['creator', 'updater']);
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestone' => $milestone,
+            ]);
+        }
+
+        return view('projects.milestones.show', compact('project', 'milestone'));
+    }
+
+    /**
+     * Update the specified milestone
      */
     public function update(Request $request, Project $project, ProjectMilestone $milestone)
     {
         $validated = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'deliverables' => 'nullable|string',
-            'due_date' => 'sometimes|required|date',
-            'status' => 'sometimes|required|in:not_started,in_progress,completed,delayed',
-            'sort_order' => 'nullable|integer|min:0',
+            'due_date' => 'required|date',
+            'status' => 'required|in:pending,in_progress,completed,cancelled',
             'completion_percentage' => 'nullable|integer|min:0|max:100',
+            'notes' => 'nullable|string',
         ]);
-
-        // If status changed to completed, set completed_at
-        if (isset($validated['status']) && $validated['status'] === 'completed' && !$milestone->completed_at) {
-            $validated['completed_at'] = now();
-            $validated['completion_percentage'] = 100;
-        }
-
-        // If status changed from completed, clear completed_at
-        if (isset($validated['status']) && $validated['status'] !== 'completed' && $milestone->completed_at) {
-            $validated['completed_at'] = null;
-        }
 
         $milestone->update($validated);
 
-        return back()->with('success', 'ອັບເດດ Milestone ສຳເລັດ!');
+        // Auto-complete if percentage is 100
+        if ($validated['completion_percentage'] == 100 && $milestone->status !== 'completed') {
+            $milestone->markAsCompleted();
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestone' => $milestone->fresh(),
+                'message' => t('Milestone updated successfully'),
+            ]);
+        }
+
+        return back()->with('success', t('Milestone updated successfully'));
     }
 
     /**
-     * Delete milestone
+     * Remove the specified milestone
      */
-    public function destroy(Project $project, ProjectMilestone $milestone)
+    public function destroy(Request $request, Project $project, ProjectMilestone $milestone)
     {
         $milestone->delete();
-        return back()->with('success', 'ລຶບ Milestone ສຳເລັດ!');
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => t('Milestone deleted successfully'),
+            ]);
+        }
+
+        return back()->with('success', t('Milestone deleted successfully'));
     }
 
     /**
@@ -99,31 +127,43 @@ class ProjectMilestoneController extends Controller
      */
     public function complete(Project $project, ProjectMilestone $milestone)
     {
-        $milestone->update([
-            'status' => 'completed',
-            'completed_at' => now(),
-            'completion_percentage' => 100,
-        ]);
+        $milestone->markAsCompleted();
 
-        return back()->with('success', 'ເຮັດ Milestone ສຳເລັດ!');
+        if (request()->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestone' => $milestone->fresh(),
+                'message' => t('Milestone marked as completed'),
+            ]);
+        }
+
+        return back()->with('success', t('Milestone marked as completed'));
     }
 
     /**
-     * Reorder milestones
+     * Update milestone progress
      */
-    public function reorder(Request $request, Project $project)
+    public function updateProgress(Request $request, Project $project, ProjectMilestone $milestone)
     {
         $validated = $request->validate([
-            'milestones' => 'required|array',
-            'milestones.*.id' => 'required|exists:project_milestones,id',
-            'milestones.*.sort_order' => 'required|integer|min:0',
+            'completion_percentage' => 'required|integer|min:0|max:100',
         ]);
 
-        foreach ($validated['milestones'] as $milestoneData) {
-            ProjectMilestone::where('id', $milestoneData['id'])
-                ->update(['sort_order' => $milestoneData['sort_order']]);
+        $milestone->update($validated);
+
+        // Auto-complete if percentage is 100
+        if ($validated['completion_percentage'] == 100 && $milestone->status !== 'completed') {
+            $milestone->markAsCompleted();
         }
 
-        return back()->with('success', 'ຈັດລຳດັບ Milestones ສຳເລັດ!');
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'milestone' => $milestone->fresh(),
+                'message' => t('Progress updated successfully'),
+            ]);
+        }
+
+        return back()->with('success', t('Progress updated successfully'));
     }
 }

@@ -1352,4 +1352,19 @@ return [
     'ຍົກເລີກ' => 'ຍົກເລີກ',
     'ຍັງບໍ່ມີຄຳເຫັນ' => 'ຍັງບໍ່ມີຄຳເຫັນ',
     'ກິດຈະກຳຫຼ້າສຸດ' => 'ກິດຈະກຳຫຼ້າສຸດ',
+
+    // Milestones
+    'Milestones' => 'Milestones',
+    'ເພີ່ມ Milestone' => 'ເພີ່ມ Milestone',
+    'ຊື່ Milestone' => 'ຊື່ Milestone',
+    'ລາຍລະອຽດ' => 'ລາຍລະອຽດ',
+    'ຍັງບໍ່ມີ milestones' => 'ຍັງບໍ່ມີ milestones',
+    'Milestone created successfully' => 'ສ້າງ Milestone ສຳເລັດ',
+    'Milestone updated successfully' => 'ອັບເດດ Milestone ສຳເລັດ',
+    'Milestone deleted successfully' => 'ລຶບ Milestone ສຳເລັດ',
+    'Milestone marked as completed' => 'Milestone ສຳເລັດແລ້ວ',
+    'Progress updated successfully' => 'ອັບເດດຄວາມຄືບໜ້າສຳເລັດ',
+    'Pending' => 'ລໍຖ້າ',
+    'In Progress' => 'ກຳລັງດຳເນີນການ',
+    'Completed' => 'ສຳເລັດ',
 ];

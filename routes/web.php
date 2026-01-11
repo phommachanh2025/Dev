@@ -318,10 +318,11 @@ Route::middleware(['auth', 'web'])->group(function () {
         Route::prefix('/{project}/milestones')->name('milestones.')->group(function () {
             Route::get('/', [ProjectMilestoneController::class, 'index'])->name('index');
             Route::post('/', [ProjectMilestoneController::class, 'store'])->name('store');
+            Route::get('/{milestone}', [ProjectMilestoneController::class, 'show'])->name('show');
             Route::put('/{milestone}', [ProjectMilestoneController::class, 'update'])->name('update');
             Route::delete('/{milestone}', [ProjectMilestoneController::class, 'destroy'])->name('destroy');
             Route::post('/{milestone}/complete', [ProjectMilestoneController::class, 'complete'])->name('complete');
-            Route::post('/reorder', [ProjectMilestoneController::class, 'reorder'])->name('reorder');
+            Route::post('/{milestone}/progress', [ProjectMilestoneController::class, 'updateProgress'])->name('progress');
         });
 
         // Comment Routes (nested under project)
