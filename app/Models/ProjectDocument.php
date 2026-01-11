@@ -47,7 +47,7 @@ class ProjectDocument extends Model
         return $this->belongsTo(User::class, 'uploaded_by');
     }
 
-    public function scopeLatest Query($query)
+    public function scopeLatest($query)
     {
         return $query->where('is_latest', true);
     }
