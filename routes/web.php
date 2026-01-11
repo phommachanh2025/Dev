@@ -35,7 +35,11 @@ use App\Http\Controllers\{
     SupplierController,
     TrainingProgramController,
     ProjectController,
-    ProjectTaskController
+    ProjectTaskController,
+    ProjectTimeLogController,
+    ProjectExpenseController,
+    ProjectDocumentController,
+    ProjectMilestoneController
 };
 
 // Health Check (Public - for monitoring tools)
@@ -276,6 +280,45 @@ Route::middleware(['auth', 'web'])->group(function () {
             Route::post('/{task}/assign', [ProjectTaskController::class, 'assign'])->name('assign');
             Route::post('/{task}/complete', [ProjectTaskController::class, 'complete'])->name('complete');
             Route::get('/status/{status}', [ProjectTaskController::class, 'byStatus'])->name('by-status');
+        });
+
+        // Time Log Routes (nested under project)
+        Route::prefix('/{project}/time-logs')->name('time-logs.')->group(function () {
+            Route::get('/', [ProjectTimeLogController::class, 'index'])->name('index');
+            Route::post('/', [ProjectTimeLogController::class, 'store'])->name('store');
+            Route::put('/{timeLog}', [ProjectTimeLogController::class, 'update'])->name('update');
+            Route::delete('/{timeLog}', [ProjectTimeLogController::class, 'destroy'])->name('destroy');
+            Route::post('/{timeLog}/approve', [ProjectTimeLogController::class, 'approve'])->name('approve');
+            Route::post('/{timeLog}/reject', [ProjectTimeLogController::class, 'reject'])->name('reject');
+        });
+
+        // Expense Routes (nested under project)
+        Route::prefix('/{project}/expenses')->name('expenses.')->group(function () {
+            Route::get('/', [ProjectExpenseController::class, 'index'])->name('index');
+            Route::post('/', [ProjectExpenseController::class, 'store'])->name('store');
+            Route::put('/{expense}', [ProjectExpenseController::class, 'update'])->name('update');
+            Route::delete('/{expense}', [ProjectExpenseController::class, 'destroy'])->name('destroy');
+            Route::post('/{expense}/approve', [ProjectExpenseController::class, 'approve'])->name('approve');
+            Route::post('/{expense}/reject', [ProjectExpenseController::class, 'reject'])->name('reject');
+        });
+
+        // Document Routes (nested under project)
+        Route::prefix('/{project}/documents')->name('documents.')->group(function () {
+            Route::get('/', [ProjectDocumentController::class, 'index'])->name('index');
+            Route::post('/', [ProjectDocumentController::class, 'store'])->name('store');
+            Route::delete('/{document}', [ProjectDocumentController::class, 'destroy'])->name('destroy');
+            Route::get('/{document}/download', [ProjectDocumentController::class, 'download'])->name('download');
+            Route::get('/versions/{title}', [ProjectDocumentController::class, 'versions'])->name('versions');
+        });
+
+        // Milestone Routes (nested under project)
+        Route::prefix('/{project}/milestones')->name('milestones.')->group(function () {
+            Route::get('/', [ProjectMilestoneController::class, 'index'])->name('index');
+            Route::post('/', [ProjectMilestoneController::class, 'store'])->name('store');
+            Route::put('/{milestone}', [ProjectMilestoneController::class, 'update'])->name('update');
+            Route::delete('/{milestone}', [ProjectMilestoneController::class, 'destroy'])->name('destroy');
+            Route::post('/{milestone}/complete', [ProjectMilestoneController::class, 'complete'])->name('complete');
+            Route::post('/reorder', [ProjectMilestoneController::class, 'reorder'])->name('reorder');
         });
     });
 
