@@ -10,6 +10,7 @@ use App\Http\Controllers\{
     AttendanceController,
     PayrollController,
     PerformanceReviewController,
+    PerformanceAppraisalController,
     UserController,
     RoleController,
     ReportController,
@@ -31,7 +32,10 @@ use App\Http\Controllers\{
     AssetController,
     AssetCategoryController,
     AssetLocationController,
-    SupplierController
+    SupplierController,
+    TrainingProgramController,
+    ProjectController,
+    ProjectTaskController
 };
 
 // Health Check (Public - for monitoring tools)
@@ -244,6 +248,36 @@ Route::middleware(['auth', 'web'])->group(function () {
     Route::post('/performance-appraisals/{performanceAppraisal}/submit', [PerformanceAppraisalController::class, 'submit'])->name('performance-appraisals.submit');
     Route::post('/performance-appraisals/{performanceAppraisal}/approve', [PerformanceAppraisalController::class, 'approve'])->name('performance-appraisals.approve');
     Route::post('/performance-appraisals/{performanceAppraisal}/reject', [PerformanceAppraisalController::class, 'reject'])->name('performance-appraisals.reject');
+
+    // Phase 4: Project Management System
+    Route::prefix('projects')->name('projects.')->group(function () {
+        // Project Routes
+        Route::get('/', [ProjectController::class, 'index'])->name('index');
+        Route::get('/create', [ProjectController::class, 'create'])->name('create');
+        Route::post('/', [ProjectController::class, 'store'])->name('store');
+        Route::get('/{project}', [ProjectController::class, 'show'])->name('show');
+        Route::get('/{project}/edit', [ProjectController::class, 'edit'])->name('edit');
+        Route::put('/{project}', [ProjectController::class, 'update'])->name('update');
+        Route::delete('/{project}', [ProjectController::class, 'destroy'])->name('destroy');
+
+        // Team Management
+        Route::post('/{project}/team/assign', [ProjectController::class, 'assignTeam'])->name('team.assign');
+        Route::post('/{project}/team/remove', [ProjectController::class, 'removeTeam'])->name('team.remove');
+
+        // Progress Update
+        Route::post('/{project}/progress/update', [ProjectController::class, 'updateProgress'])->name('progress.update');
+
+        // Task Routes (nested under project)
+        Route::prefix('/{project}/tasks')->name('tasks.')->group(function () {
+            Route::get('/', [ProjectTaskController::class, 'index'])->name('index');
+            Route::post('/', [ProjectTaskController::class, 'store'])->name('store');
+            Route::put('/{task}', [ProjectTaskController::class, 'update'])->name('update');
+            Route::delete('/{task}', [ProjectTaskController::class, 'destroy'])->name('destroy');
+            Route::post('/{task}/assign', [ProjectTaskController::class, 'assign'])->name('assign');
+            Route::post('/{task}/complete', [ProjectTaskController::class, 'complete'])->name('complete');
+            Route::get('/status/{status}', [ProjectTaskController::class, 'byStatus'])->name('by-status');
+        });
+    });
 
     // Phase 3: Leave Management
     Route::resource('leave-requests', LeaveRequestController::class);
