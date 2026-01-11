@@ -1,216 +1,333 @@
 @extends('layouts.app')
 
+@section('title', t('Add Project') . ' - HRM Laos Management')
+
 @section('content')
-<div class="container-fluid px-4 py-6">
-    <!-- Header -->
-    <div class="mb-6">
-        <div class="flex items-center gap-3 mb-2">
-            <a href="{{ route('projects.index') }}" class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
-            </a>
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">{{ __('ສ້າງໂຄງການໃໝ່') }}</h1>
+<div class="space-y-6">
+    <!-- Page header -->
+    <div class="md:flex md:items-center md:justify-between">
+        <div class="min-w-0 flex-1">
+            <h2 class="text-2xl font-bold leading-7 text-gray-900 dark:text-gray-100 sm:truncate sm:text-3xl sm:tracking-tight">
+                <i class="bi bi-folder-plus mr-3"></i>{{ t('Add New Project') }}
+            </h2>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                {{ t('Create a new project with complete information') }}
+            </p>
         </div>
-        <p class="text-gray-600 dark:text-gray-400">{{ __('ຕື່ມຂໍ້ມູນເພື່ອສ້າງໂຄງການໃໝ່') }}</p>
+        <div class="mt-4 flex md:ml-4 md:mt-0">
+            <a href="{{ route('projects.index') }}"
+               class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-dark-800 hover:bg-gray-50 dark:hover:bg-dark-700">
+                <i class="bi bi-arrow-left mr-2"></i>
+                {{ t('Back to Projects') }}
+            </a>
+        </div>
     </div>
 
-    <form action="{{ route('projects.store') }}" method="POST" class="max-w-4xl">
+    <!-- Form -->
+    <form action="{{ route('projects.store') }}" method="POST" class="space-y-6">
         @csrf
 
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 space-y-6">
-            <!-- Basic Information -->
-            <div>
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ຂໍ້ມູນພື້ນຖານ') }}</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Project Name -->
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ຊື່ໂຄງການ') }} <span class="text-red-500">*</span>
+        <!-- Basic Information -->
+        <div class="bg-white dark:bg-dark-800 shadow-lg rounded-xl border border-slate-200 dark:border-dark-700">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <i class="bi bi-info-circle mr-2 text-primary-600 dark:text-primary-400"></i>
+                    {{ t('Basic Information') }}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    {{ t('Project details and basic configuration') }}
+                </p>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Project Name') }} <span class="text-red-500">*</span>
                         </label>
-                        <input type="text" name="name" value="{{ old('name') }}" required
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('name') border-red-500 @enderror">
+                        <input type="text"
+                               name="name"
+                               id="name"
+                               required
+                               value="{{ old('name') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('name') border-red-500 @enderror">
                         @error('name')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <!-- Description -->
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ລາຍລະອຽດ') }}
+                    <div class="sm:col-span-2">
+                        <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Description') }}
                         </label>
-                        <textarea name="description" rows="3"
-                                  class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('description') }}</textarea>
+                        <textarea name="description"
+                                  id="description"
+                                  rows="3"
+                                  class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
+                        @error('description')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Department -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ພະແນກ') }}
+                        <label for="department_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Department') }}
                         </label>
                         <select name="department_id"
-                                class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="">{{ __('ເລືອກພະແນກ') }}</option>
-                            @foreach($departments as $dept)
-                                <option value="{{ $dept->id }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>
-                                    {{ $dept->name }}
+                                id="department_id"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
+                            <option value="">{{ t('Select Department') }}</option>
+                            @foreach($departments as $department)
+                                <option value="{{ $department->id }}" {{ old('department_id') == $department->id ? 'selected' : '' }}>
+                                    {{ $department->name }}
                                 </option>
                             @endforeach
                         </select>
+                        @error('department_id')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Project Manager -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ຜູ້ຈັດການໂຄງການ') }}
+                        <label for="project_manager_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Project Manager') }}
                         </label>
                         <select name="project_manager_id"
-                                class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="">{{ __('ເລືອກຜູ້ຈັດການ') }}</option>
+                                id="project_manager_id"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
+                            <option value="">{{ t('Select Project Manager') }}</option>
                             @foreach($employees as $employee)
                                 <option value="{{ $employee->id }}" {{ old('project_manager_id') == $employee->id ? 'selected' : '' }}>
                                     {{ $employee->first_name }} {{ $employee->last_name }}
                                 </option>
                             @endforeach
                         </select>
+                        @error('project_manager_id')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Status -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ສະຖານະ') }} <span class="text-red-500">*</span>
+                        <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Status') }} <span class="text-red-500">*</span>
                         </label>
-                        <select name="status" required
-                                class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                            <option value="active" {{ old('status', 'active') == 'active' ? 'selected' : '' }}>Active</option>
-                            <option value="on_hold" {{ old('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
-                            <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>Completed</option>
+                        <select name="status"
+                                id="status"
+                                required
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
+                            <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>{{ t('Draft') }}</option>
+                            <option value="active" {{ old('status', 'active') == 'active' ? 'selected' : '' }}>{{ t('Active') }}</option>
+                            <option value="on_hold" {{ old('status') == 'on_hold' ? 'selected' : '' }}>{{ t('On Hold') }}</option>
+                            <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>{{ t('Completed') }}</option>
                         </select>
+                        @error('status')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Priority -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ຄວາມສຳຄັນ') }} <span class="text-red-500">*</span>
+                        <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Priority') }} <span class="text-red-500">*</span>
                         </label>
-                        <select name="priority" required
-                                class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="low" {{ old('priority') == 'low' ? 'selected' : '' }}>Low</option>
-                            <option value="medium" {{ old('priority', 'medium') == 'medium' ? 'selected' : '' }}>Medium</option>
-                            <option value="high" {{ old('priority') == 'high' ? 'selected' : '' }}>High</option>
-                            <option value="urgent" {{ old('priority') == 'urgent' ? 'selected' : '' }}>Urgent</option>
+                        <select name="priority"
+                                id="priority"
+                                required
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
+                            <option value="low" {{ old('priority') == 'low' ? 'selected' : '' }}>{{ t('Low') }}</option>
+                            <option value="medium" {{ old('priority', 'medium') == 'medium' ? 'selected' : '' }}>{{ t('Medium') }}</option>
+                            <option value="high" {{ old('priority') == 'high' ? 'selected' : '' }}>{{ t('High') }}</option>
+                            <option value="urgent" {{ old('priority') == 'urgent' ? 'selected' : '' }}>{{ t('Urgent') }}</option>
                         </select>
+                        @error('priority')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Timeline -->
-            <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ກຳນົດເວລາ') }}</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Start Date -->
+        <!-- Timeline -->
+        <div class="bg-white dark:bg-dark-800 shadow-lg rounded-xl border border-slate-200 dark:border-dark-700">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <i class="bi bi-calendar-range mr-2 text-blue-600 dark:text-blue-400"></i>
+                    {{ t('Timeline') }}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    {{ t('Project start and end dates') }}
+                </p>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ວັນເລີ່ມຕົ້ນ') }} <span class="text-red-500">*</span>
+                        <label for="start_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Start Date') }} <span class="text-red-500">*</span>
                         </label>
-                        <input type="date" name="start_date" value="{{ old('start_date') }}" required
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="date"
+                               name="start_date"
+                               id="start_date"
+                               required
+                               value="{{ old('start_date') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('start_date') border-red-500 @enderror">
+                        @error('start_date')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- End Date -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ວັນສິ້ນສຸດ') }} <span class="text-red-500">*</span>
+                        <label for="end_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('End Date') }} <span class="text-red-500">*</span>
                         </label>
-                        <input type="date" name="end_date" value="{{ old('end_date') }}" required
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="date"
+                               name="end_date"
+                               id="end_date"
+                               required
+                               value="{{ old('end_date') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('end_date') border-red-500 @enderror">
+                        @error('end_date')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Client Information -->
-            <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ຂໍ້ມູນລູກຄ້າ') }}</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Client Name -->
+        <!-- Client Information -->
+        <div class="bg-white dark:bg-dark-800 shadow-lg rounded-xl border border-slate-200 dark:border-dark-700">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <i class="bi bi-people mr-2 text-green-600 dark:text-green-400"></i>
+                    {{ t('Client Information') }}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    {{ t('Client contact details and information') }}
+                </p>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ຊື່ລູກຄ້າ') }}
+                        <label for="client_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Client Name') }}
                         </label>
-                        <input type="text" name="client_name" value="{{ old('client_name') }}"
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text"
+                               name="client_name"
+                               id="client_name"
+                               value="{{ old('client_name') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('client_name') border-red-500 @enderror">
+                        @error('client_name')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Client Contact -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ເບີໂທລະສັບ') }}
+                        <label for="client_contact" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Client Contact') }}
                         </label>
-                        <input type="text" name="client_contact" value="{{ old('client_contact') }}"
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text"
+                               name="client_contact"
+                               id="client_contact"
+                               value="{{ old('client_contact') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('client_contact') border-red-500 @enderror">
+                        @error('client_contact')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Client Email -->
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ອີເມວ') }}
+                    <div class="sm:col-span-2">
+                        <label for="client_email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Client Email') }}
                         </label>
-                        <input type="email" name="client_email" value="{{ old('client_email') }}"
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="email"
+                               name="client_email"
+                               id="client_email"
+                               value="{{ old('client_email') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('client_email') border-red-500 @enderror">
+                        @error('client_email')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Budget & Location -->
-            <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ງົບປະມານ & ສະຖານທີ່') }}</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Budget -->
+        <!-- Budget & Location -->
+        <div class="bg-white dark:bg-dark-800 shadow-lg rounded-xl border border-slate-200 dark:border-dark-700">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <i class="bi bi-currency-dollar mr-2 text-purple-600 dark:text-purple-400"></i>
+                    {{ t('Budget & Location') }}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    {{ t('Financial and location information') }}
+                </p>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ງົບປະມານ (LAK)') }}
+                        <label for="budget" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Budget') }}
                         </label>
-                        <input type="number" name="budget" value="{{ old('budget', 0) }}" min="0" step="0.01"
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="number"
+                               name="budget"
+                               id="budget"
+                               step="0.01"
+                               min="0"
+                               value="{{ old('budget', 0) }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('budget') border-red-500 @enderror">
+                        @error('budget')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <!-- Location -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            {{ __('ສະຖານທີ່') }}
+                        <label for="project_location" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {{ t('Project Location') }}
                         </label>
-                        <input type="text" name="project_location" value="{{ old('project_location') }}"
-                               class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text"
+                               name="project_location"
+                               id="project_location"
+                               value="{{ old('project_location') }}"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('project_location') border-red-500 @enderror">
+                        @error('project_location')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Notes -->
-            <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    {{ __('ໝາຍເຫດ') }}
-                </label>
-                <textarea name="notes" rows="3"
-                          class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('notes') }}</textarea>
+        <!-- Notes -->
+        <div class="bg-white dark:bg-dark-800 shadow-lg rounded-xl border border-slate-200 dark:border-dark-700">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
+                <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <i class="bi bi-sticky mr-2 text-orange-600 dark:text-orange-400"></i>
+                    {{ t('Notes') }}
+                </h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                    {{ t('Additional notes and information') }}
+                </p>
             </div>
+            <div class="p-6 space-y-6">
+                <div>
+                    <label for="notes" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        {{ t('Notes') }}
+                    </label>
+                    <textarea name="notes"
+                              id="notes"
+                              rows="3"
+                              class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100 @error('notes') border-red-500 @enderror">{{ old('notes') }}</textarea>
+                    @error('notes')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+        </div>
 
-            <!-- Actions -->
-            <div class="flex gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
-                <button type="submit"
-                        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
-                    {{ __('ສ້າງໂຄງການ') }}
-                </button>
-                <a href="{{ route('projects.index') }}"
-                   class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-8 py-3 rounded-lg font-medium transition-colors">
-                    {{ __('ຍົກເລີກ') }}
-                </a>
-            </div>
+        <!-- Save Button -->
+        <div class="flex justify-end">
+            <button type="submit" class="inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-sm font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:bg-primary-600 dark:hover:bg-primary-700 transition-colors duration-200">
+                <i class="bi bi-plus-lg mr-2"></i>
+                {{ t('Create Project') }}
+            </button>
         </div>
     </form>
 </div>
