@@ -1322,18 +1322,6 @@ return [
     'Leave type updated successfully' => 'ອັບເດດປະເພດການລາພັກສຳເລັດແລ້ວ',
     'Leave type deleted successfully' => 'ລຶບປະເພດການລາພັກສຳເລັດແລ້ວ',
     'Cannot delete leave type that has associated leave requests' => 'ບໍ່ສາມາດລຶບປະເພດການລາພັກທີ່ມີການລາທີ່ກ່ຽວຂ້ອງ',
-];
-
-    // Comments
-    'Comments' => 'ຄຳຄິດເຫັນ',
-    'Add Comment' => 'ເພີ່ມຄຳຄິດເຫັນ',
-    'Reply' => 'ຕອບກັບ',
-    'Write a comment...' => 'ຂຽນຄຳຄິດເຫັນ...',
-    'Post Comment' => 'ໂພສຄຳຄິດເຫັນ',
-    'Show Replies' => 'ສະແດງການຕອບກັບ',
-    'Hide Replies' => 'ເຊື່ອງການຕອບກັບ',
-    'No comments yet' => 'ຍັງບໍ່ມີຄຳຄິດເຫັນ',
-    'Be the first to comment' => 'ເປັນຄົນທຳອິດທີ່ໃຫ້ຄຳຄິດເຫັນ',
 
     // Comments
     'Comments' => 'ຄຳຄິດເຫັນ',
