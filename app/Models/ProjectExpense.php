@@ -11,6 +11,7 @@ class ProjectExpense extends Model
 
     protected $fillable = [
         'project_id',
+        'employee_id',
         'expense_category',
         'title',
         'description',
@@ -39,6 +40,11 @@ class ProjectExpense extends Model
     public function project()
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class);
     }
 
     public function approver()

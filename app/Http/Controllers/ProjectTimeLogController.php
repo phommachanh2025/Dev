@@ -23,8 +23,8 @@ class ProjectTimeLogController extends Controller
         $stats = [
             'total_hours' => $project->timeLogs()->sum('hours_worked'),
             'billable_hours' => $project->timeLogs()->where('is_billable', true)->sum('hours_worked'),
-            'approved_hours' => $project->timeLogs()->where('approval_status', 'approved')->sum('hours_worked'),
-            'pending_approval' => $project->timeLogs()->where('approval_status', 'pending')->count(),
+            'approved_hours' => $project->timeLogs()->where('status', 'approved')->sum('hours_worked'),
+            'pending_approval' => $project->timeLogs()->where('status', 'submitted')->count(),
         ];
 
         $tasks = $project->tasks;
@@ -52,7 +52,7 @@ class ProjectTimeLogController extends Controller
 
         $validated['project_id'] = $project->id;
         $validated['is_billable'] = $request->has('is_billable');
-        $validated['approval_status'] = 'pending';
+        $validated['status'] = 'submitted';
 
         ProjectTimeLog::create($validated);
 

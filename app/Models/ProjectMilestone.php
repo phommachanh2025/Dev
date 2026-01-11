@@ -17,6 +17,7 @@ class ProjectMilestone extends Model
         'due_date',
         'completed_at',
         'status',
+        'completion_percentage',
         'sort_order',
         'notes',
         'created_by',
@@ -27,6 +28,7 @@ class ProjectMilestone extends Model
         'due_date' => 'date',
         'completed_at' => 'datetime',
         'sort_order' => 'integer',
+        'completion_percentage' => 'integer',
     ];
 
     public function project()
@@ -62,6 +64,7 @@ class ProjectMilestone extends Model
     public function markAsCompleted()
     {
         $this->status = 'completed';
+        $this->completion_percentage = 100;
         $this->completed_at = now();
         $this->save();
     }

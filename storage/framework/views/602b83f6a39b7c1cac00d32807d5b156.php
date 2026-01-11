@@ -391,6 +391,52 @@
 
                         <hr class="my-2 border-primary-200 dark:border-dark-700">
 
+                        <!-- 📊 Project Management System -->
+                        <li>
+                            <div
+                                class="text-xs font-bold leading-6 text-primary-600 dark:text-primary-500 uppercase tracking-wider mt-4 mb-1">
+                                <?php echo e(t('Project Management System')); ?>
+
+                            </div>
+                            <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                <li>
+                                    <div x-data="{ open: <?php echo e(request()->routeIs('projects.*') ? 'true' : 'false'); ?> }">
+                                        <button @click="open = !open"
+                                            class="group flex w-full gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold <?php echo e(request()->routeIs('projects.*') ? 'bg-primary-600 text-white shadow-sm' : 'text-slate-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-dark-700'); ?>">
+                                            <i class="bi bi-kanban h-5 w-5 shrink-0"></i>
+                                            <?php echo e(t('Projects')); ?>
+
+                                            <i class="bi bi-chevron-down ml-auto h-4 w-4 transition-transform duration-200"
+                                                :class="{ 'rotate-180': open }"></i>
+                                        </button>
+                                        <ul x-show="open" x-transition class="mt-1 px-2 space-y-1">
+                                            <!-- Projects Overview -->
+                                            <li>
+                                                <a href="<?php echo e(route('projects.index')); ?>"
+                                                    class="group flex gap-x-3 rounded-md py-2 pl-8 pr-2 text-sm leading-6 text-slate-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-dark-700 <?php echo e(request()->routeIs('projects.index') ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400' : ''); ?>">
+                                                    <i class="bi bi-list-task h-4 w-4 shrink-0"></i>
+                                                    <?php echo e(t('All Projects')); ?>
+
+                                                </a>
+                                            </li>
+
+                                            <!-- Create New Project -->
+                                            <li>
+                                                <a href="<?php echo e(route('projects.create')); ?>"
+                                                    class="group flex gap-x-3 rounded-md py-2 pl-8 pr-2 text-sm leading-6 text-slate-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-dark-700 <?php echo e(request()->routeIs('projects.create') ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400' : ''); ?>">
+                                                    <i class="bi bi-plus-circle h-4 w-4 shrink-0"></i>
+                                                    <?php echo e(t('Create New Project')); ?>
+
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <hr class="my-2 border-primary-200 dark:border-dark-700">
+
                         <!-- 📈 Reports & Analytics -->
                         <li>
                             <div

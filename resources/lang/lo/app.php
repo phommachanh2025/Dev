@@ -19,6 +19,13 @@ return [
     'Update employee information' => 'ປັບປຸງຂໍ້ມູນພະນັກງານ',
     'Create Leave' => 'ສ້າງການລາພັກ',
 
+    //Project Management System
+    'Project Management System' => 'ລະບົບຈັດການໂຄງການ',
+    'Projects' => 'ໂຄງການ',
+    'All Projects' => 'ໂຄງການທັງໝົດ',
+    'Active Projects' => 'ໂຄງການທີ່ເປີດໃຊ້ງານ',
+    'Create New Project' => 'ສ້າງໂຄງການໃໝ່',
+
     'Add New' => 'ເພີ່ມການບັນທຶກໃໝ່',
     'Workforce Analytics' => 'ການວິເຄາະພະນັກງານ',
     'Turnover Rate' => 'ອັດຕາການອອກຈາກວຽກ',

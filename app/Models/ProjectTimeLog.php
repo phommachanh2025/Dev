@@ -100,6 +100,20 @@ class ProjectTimeLog extends Model
         }
     }
 
+    public function reject($reason = null)
+    {
+        $this->status = 'rejected';
+        $this->approved_by = auth()->id();
+        $this->approved_at = now();
+
+        // Store rejection reason in description or a separate field
+        if ($reason) {
+            $this->description = $this->description . "\n\n[Rejected: {$reason}]";
+        }
+
+        $this->save();
+    }
+
     protected static function boot()
     {
         parent::boot();
