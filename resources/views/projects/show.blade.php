@@ -223,33 +223,93 @@
                 </div>
 
                 <!-- Recent Activities / Comments -->
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm" x-data="commentSection()">
                     <div class="p-5 border-b border-gray-200 dark:border-gray-700">
                         <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('ກິດຈະກຳຫຼ້າສຸດ') }}</h2>
                     </div>
 
                     <div class="p-5 space-y-4">
-                        @forelse($project->comments->take(5) as $comment)
+                        <template x-for="comment in comments" :key="comment.id">
                             <div class="flex gap-3">
                                 <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                                        <span
-                                            class="text-xs font-medium text-gray-700">{{ substr($comment->user->name, 0, 2) }}</span>
+                                    <div class="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-medium text-primary-700 dark:text-primary-300"
+                                            x-text="comment.user?.name?.substring(0, 2).toUpperCase()"></span>
                                     </div>
                                 </div>
                                 <div class="flex-1">
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            class="font-medium text-sm text-gray-900 dark:text-white">{{ $comment->user->name }}</span>
-                                        <span
-                                            class="text-xs text-gray-500">{{ $comment->created_at->diffForHumans() }}</span>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-medium text-sm text-gray-900 dark:text-white"
+                                                x-text="comment.user?.name"></span>
+                                            <span class="text-xs text-gray-500"
+                                                x-text="formatDate(comment.created_at)"></span>
+                                        </div>
+
+                                        <!-- Edit/Delete buttons (if owner or admin) -->
+                                        <div x-show="canEditComment(comment)" class="flex gap-1">
+                                            <button @click="editComment(comment)"
+                                                class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button @click="deleteComment(comment.id)"
+                                                class="text-xs text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <p class="text-sm text-gray-700 dark:text-gray-300 mt-1">{{ $comment->comment }}</p>
+
+                                    <!-- Edit mode -->
+                                    <div x-show="editingCommentId === comment.id" class="mt-2">
+                                        <textarea x-model="editCommentText"
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-700 dark:text-white"
+                                            rows="3"></textarea>
+                                        <div class="flex gap-2 mt-2">
+                                            <button @click="updateComment(comment.id)"
+                                                class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-md">
+                                                {{ __('ບັນທຶກ') }}
+                                            </button>
+                                            <button @click="cancelEdit()"
+                                                class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-xs rounded-md">
+                                                {{ __('ຍົກເລີກ') }}
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- View mode -->
+                                    <p x-show="editingCommentId !== comment.id"
+                                        class="text-sm text-gray-700 dark:text-gray-300 mt-1 whitespace-pre-wrap"
+                                        x-text="comment.comment"></p>
                                 </div>
                             </div>
-                        @empty
-                            <p class="text-center text-gray-500 py-4">{{ __('ຍັງບໍ່ມີຄຳເຫັນ') }}</p>
-                        @endforelse
+                        </template>
+
+                        <!-- Empty state -->
+                        <div x-show="comments.length === 0" class="text-center text-gray-500 py-4">
+                            {{ __('ຍັງບໍ່ມີຄຳເຫັນ') }}
+                        </div>
+                    </div>
+
+                    <!-- Add Comment Form -->
+                    <div class="p-5 border-t border-gray-200 dark:border-gray-700">
+                        <form @submit.prevent="submitComment()">
+                            <textarea x-model="newComment"
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-700 dark:text-white resize-none"
+                                rows="3"
+                                placeholder="{{ __('ເພີ່ມຄຳຄິດເຫັນ') }}..."
+                                required></textarea>
+                            <div class="flex justify-end mt-3">
+                                <button type="submit"
+                                    :disabled="submitting || !newComment.trim()"
+                                    class="px-4 py-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-sm rounded-lg transition-colors flex items-center gap-2">
+                                    <i class="bi bi-send" x-show="!submitting"></i>
+                                    <span x-show="submitting">
+                                        <i class="bi bi-arrow-repeat animate-spin"></i>
+                                    </span>
+                                    <span x-text="submitting ? '{{ __('ກຳລັງສົ່ງ') }}...' : '{{ __('ສົ່ງຄຳຄິດເຫັນ') }}'"></span>
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -308,9 +368,23 @@
                         @forelse($project->activeTeamMembers as $member)
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                                    class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm border border-gray-200">
                                     <span class="text-sm font-medium text-gray-700">
-                                        {{ substr($member->first_name, 0, 1) }}{{ substr($member->last_name, 0, 1) }}
+                                        @php
+                                            // ຕັດຕົວອັກສອນທຳອິດຂອງຊື່
+                                            $fInitial = $member->first_name
+                                                ? mb_substr($member->first_name, 0, 1, 'UTF-8')
+                                                : '';
+                                            // ຕັດຕົວອັກສອນທຳອິດຂອງນາມສະກຸນ
+                                            $lInitial = $member->last_name
+                                                ? mb_substr($member->last_name, 0, 1, 'UTF-8')
+                                                : '';
+
+                                            // ລວມເຂົ້າກັນ ແລະ ເຮັດເປັນໂຕພິມໃຫຍ່ (ສຳລັບພາສາອັງກິດ)
+                                            $initials = mb_strtoupper($fInitial . $lInitial, 'UTF-8');
+                                        @endphp
+
+                                        {{ $initials ?: '??' }}
                                     </span>
                                 </div>
                                 <div class="flex-1 min-w-0">
@@ -362,4 +436,149 @@
             </div>
         </div>
     </div>
+
+    <script>
+        // Comment Section Alpine Component
+        function commentSection() {
+            return {
+                comments: @json($project->comments->take(10)->load('user')),
+                newComment: '',
+                submitting: false,
+                editingCommentId: null,
+                editCommentText: '',
+                currentUserId: {{ auth()->id() }},
+                userRoles: @json(auth()->user()->roles->pluck('name')),
+
+                init() {
+                    // Sort comments by latest
+                    this.comments.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                },
+
+                canEditComment(comment) {
+                    // User can edit if they own the comment or are admin/hr_manager
+                    return comment.user_id === this.currentUserId ||
+                           this.userRoles.includes('admin') ||
+                           this.userRoles.includes('hr_manager');
+                },
+
+                formatDate(dateString) {
+                    const date = new Date(dateString);
+                    const now = new Date();
+                    const diffInSeconds = Math.floor((now - date) / 1000);
+
+                    if (diffInSeconds < 60) return 'ຫາກໍ່';
+                    if (diffInSeconds < 3600) return Math.floor(diffInSeconds / 60) + ' ນາທີກ່ອນ';
+                    if (diffInSeconds < 86400) return Math.floor(diffInSeconds / 3600) + ' ຊົ່ວໂມງກ່ອນ';
+                    if (diffInSeconds < 604800) return Math.floor(diffInSeconds / 86400) + ' ມື້ກ່ອນ';
+
+                    return date.toLocaleDateString('lo-LA', { day: 'numeric', month: 'short', year: 'numeric' });
+                },
+
+                async submitComment() {
+                    if (!this.newComment.trim() || this.submitting) return;
+
+                    this.submitting = true;
+
+                    try {
+                        const response = await fetch('{{ route("projects.comments.store", $project) }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                comment: this.newComment
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Add new comment to the top
+                            this.comments.unshift(data.comment);
+                            this.newComment = '';
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດເພີ່ມຄຳຄິດເຫັນໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການເພີ່ມຄຳຄິດເຫັນ');
+                    } finally {
+                        this.submitting = false;
+                    }
+                },
+
+                editComment(comment) {
+                    this.editingCommentId = comment.id;
+                    this.editCommentText = comment.comment;
+                },
+
+                cancelEdit() {
+                    this.editingCommentId = null;
+                    this.editCommentText = '';
+                },
+
+                async updateComment(commentId) {
+                    if (!this.editCommentText.trim()) return;
+
+                    try {
+                        const response = await fetch(`{{ route("projects.comments.index", $project) }}/${commentId}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                comment: this.editCommentText
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Update comment in array
+                            const index = this.comments.findIndex(c => c.id === commentId);
+                            if (index !== -1) {
+                                this.comments[index].comment = this.editCommentText;
+                            }
+                            this.cancelEdit();
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດອັບເດດຄຳຄິດເຫັນໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດຄຳຄິດເຫັນ');
+                    }
+                },
+
+                async deleteComment(commentId) {
+                    if (!confirm('ຕ້ອງການລຶບຄຳຄິດເຫັນນີ້ບໍ່?')) return;
+
+                    try {
+                        const response = await fetch(`{{ route("projects.comments.index", $project) }}/${commentId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Remove comment from array
+                            this.comments = this.comments.filter(c => c.id !== commentId);
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດ: ' + (data.message || 'ບໍ່ສາມາດລຶບຄຳຄິດເຫັນໄດ້'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການລຶບຄຳຄິດເຫັນ');
+                    }
+                }
+            }
+        }
+    </script>
 @endsection
