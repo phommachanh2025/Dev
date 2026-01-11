@@ -39,7 +39,8 @@ use App\Http\Controllers\{
     ProjectTimeLogController,
     ProjectExpenseController,
     ProjectDocumentController,
-    ProjectMilestoneController
+    ProjectMilestoneController,
+    ProjectCommentController
 };
 
 // Health Check (Public - for monitoring tools)
@@ -319,6 +320,14 @@ Route::middleware(['auth', 'web'])->group(function () {
             Route::delete('/{milestone}', [ProjectMilestoneController::class, 'destroy'])->name('destroy');
             Route::post('/{milestone}/complete', [ProjectMilestoneController::class, 'complete'])->name('complete');
             Route::post('/reorder', [ProjectMilestoneController::class, 'reorder'])->name('reorder');
+        });
+
+        // Comment Routes (nested under project)
+        Route::prefix('/{project}/comments')->name('comments.')->group(function () {
+            Route::get('/', [ProjectCommentController::class, 'index'])->name('index');
+            Route::post('/', [ProjectCommentController::class, 'store'])->name('store');
+            Route::put('/{comment}', [ProjectCommentController::class, 'update'])->name('update');
+            Route::delete('/{comment}', [ProjectCommentController::class, 'destroy'])->name('destroy');
         });
     });
 
