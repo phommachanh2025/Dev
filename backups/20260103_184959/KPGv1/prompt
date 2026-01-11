@@ -1,0 +1,69 @@
+✅ Prompt ສໍາລັບ AI ເພື່ອພັດທະນາລະບົບ CRM ຂາຍລົດໃຫຍ່
+ຈົດປະສົງ: ພັດທະນາລະບົບ CRM ສໍາລັບບໍລິສັດຂາຍລົດໃຫຍ່ໃນປະເທດລາວ ໃຫ້ຄົບວົງຈອນ ທັງນໍາເຂົ້າ, ຄຸ້ມຄອງສິນຄ້າ, ຕິດຕໍ່ລູກຄ້າ, ການຂາຍ, ແລະບໍລິຫານຫຼັງການຂາຍ
+
+🔧 Technical Stack
+Backend: Laravel Framework (latest), PHP (latest)
+
+Frontend: Tailwind CSS (core), Bootstrap 5 (for modals/carousels)
+
+Database: MySQL
+
+API: RESTful API (for future mobile/web integrations)
+
+🌐 Features
+ຈັດການຂໍ້ມູນລູກຄ້າ, ຮູບແບບການຕິດຕໍ່, ປະຫວັດການສື່ສານ
+
+ຈັດການລົດ (ນໍາເຂົ້າ, ສະຕ໋ອກ, ການຂາຍ, ໃບແຈ້ງຫນີ້)
+
+ຕິດຕາມການຂາຍຂອງ Sale Agents
+
+ລາຍງານລາຍເດືອນ, ເຂດພື້ນທີ່, ການເຕີບໂຕຂອງລູກຄ້າ
+
+💡 UI/UX + Extra Functionalities
+Add dark mode / light mode toggle
+
+Use modern icons and visual spacing to make content readable
+
+Add mobile-responsive UI for smartphones/tablets
+
+Add localization for Lao and English
+
+Add data import/export to Excel and PDF
+
+Include dashboard using Tailwind + Chart.js or ApexCharts
+
+🔐 Optional Features (For Large-scale Deployment)
+2FA (Two-Factor Authentication)
+
+Laravel module-based structure
+
+Webhook Support for status changes (e.g. when car sold, payment received)
+
+📦 Output Format Requests
+Create and export the system documentation and assets in the following formats:
+
+📄 CRM_Laos_AutoSales_System_Documentation.docx – Human-readable project overview and technical structure
+
+📘 CRM_API_Documentation.json – Swagger/OpenAPI 3.0 specification for backend API
+
+🧾 CRM_Database_Schema.sql – All tables (cars, customers, users, sales, stock, payments, etc.)
+
+📊 CRM_UI_Screens.pdf – Screenshots of mock UI with charts
+
+🗂️ CRM_Complete_Package.zip – A zipped file with all above
+
+👤 Developer Attribution
+Developed by: LaoDevTech (Freelancer)
+
+Website: 🌐 www.laodevtech.com
+
+Phone: 📞 020 589755666
+
+Version: 1.1.0
+
+📌 Notes:
+All source code should follow PSR-12 coding standard
+
+Provide comments in code for API routes, models, and controller logic
+
+Keep future extensibility in mind (modularized structure, service providers, API resource wrapping)

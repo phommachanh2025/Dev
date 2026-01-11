@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Leave Request Form</title>
+</head>
+<body>
+    <h1>Test Leave Request Submission</h1>
+
+    <form action="http://127.0.0.1:8000/leave-requests" method="POST" id="testForm">
+        <input type="hidden" name="_token" value="test-token-please-login-first">
+
+        <label>Employee ID:</label>
+        <input type="text" name="employee_id" value="2" required><br><br>
+
+        <label>Leave Type ID:</label>
+        <input type="text" name="leave_type_id" value="1" required><br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" value="2026-01-10" required><br><br>
+
+        <label>End Date:</label>
+        <input type="date" name="end_date" value="2026-01-15" required><br><br>
+
+        <label>Reason:</label>
+        <textarea name="reason">Testing leave request submission</textarea><br><br>
+
+        <button type="submit">Submit Test</button>
+    </form>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            console.log('Form submitted!');
+            console.log('Form action:', this.action);
+            console.log('Form method:', this.method);
+            // Don't prevent default - let it submit
+        });
+    </script>
+
+    <hr>
+    <p><strong>Note:</strong> You must be logged in to http://127.0.0.1:8000 first!</p>
+    <p>Check the browser console and network tab for results.</p>
+</body>
+</html>

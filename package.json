@@ -1,0 +1,44 @@
+{
+    "name": "hrm-laos-management",
+    "version": "1.0.0",
+    "description": "Human Resource Management system for businesses in Laos",
+    "main": "index.js",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "build-css": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
+        "build-css-prod": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/laodevtech/hrm-laos-management.git"
+    },
+    "keywords": [
+        "hrm",
+        "human-resource",
+        "laos",
+        "laravel",
+        "tailwind"
+    ],
+    "author": {
+        "name": "LaoDevTech",
+        "email": "info@laodevtech.com",
+        "url": "https://www.laodevtech.com"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.3",
+        "alpinejs": "^3.13.0",
+        "autoprefixer": "^10.4.14",
+        "laravel-vite-plugin": "^2.0.1",
+        "postcss": "^8.4.24",
+        "tailwindcss": "^3.3.0",
+        "vite": "^7.3.0"
+    },
+    "dependencies": {
+        "axios": "^1.13.2",
+        "bootstrap-icons": "^1.11.1",
+        "chart.js": "^4.4.0"
+    }
+}

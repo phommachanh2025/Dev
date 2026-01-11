@@ -1,0 +1,82 @@
+# Laravel
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+
+# IDE
+/.fleet
+/.idea
+/.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backups & Temp Files
+*.sql
+*.sql.gz
+/backups/**/*.sql
+/storage/backups
+*.bak
+*.tmp
+*.log
+
+# Sensitive Files
+/config/secrets.php
+credentials.json
+serviceAccountKey.json
+
+# Build Files
+/public/build
+/public/css
+/public/js
+/public/mix-manifest.json
+
+# PHP
+composer.phar
+/phpunit.xml
+/.phpunit.cache
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+
+# Logs
+*.log
+/storage/logs/*.log
+/storage/logs/**/*.log
+
+# Testing
+/tests/coverage
+/.phpunit.cache
+/phpunit.xml
+
+# Deployment
+/.deployer
+/deployment-config.json

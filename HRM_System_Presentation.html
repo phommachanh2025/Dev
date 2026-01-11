@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRM System Presentation - ລະບົບຄຸ້ມຄອງຊັບພະຍາກອນມະນຸດ</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .slide {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .btn-control {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-control:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc8 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .module-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .role-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-list li:before {
+            content: "✅";
+            margin-right: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .chart-placeholder {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">25</span>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button class="btn-control" onclick="previousSlide()"><i class="bi bi-arrow-left"></i> ກ່ອນໜ້າ</button>
+        <button class="btn-control" onclick="nextSlide()">ຕໍ່ໄປ <i class="bi bi-arrow-right"></i></button>
+        <button class="btn-control" onclick="toggleFullscreen()"><i class="bi bi-arrows-fullscreen"></i></button>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active gradient-bg items-center justify-center">
+        <div class="text-center text-white animate-fade-in">
+            <h1 class="text-6xl font-bold mb-8">🏢 ລະບົບຄຸ້ມຄອງຊັບພະຍາກອນມະນຸດ</h1>
+            <h2 class="text-4xl mb-6">Enterprise Human Resource Management Solution</h2>
+            <div class="bg-white bg-opacity-20 p-8 rounded-lg backdrop-blur-sm max-w-4xl">
+                <div class="grid grid-cols-2 gap-8 text-xl">
+                    <div>✨ ສ້າງດ້ວຍ Laravel 11 | ພ້ອມໃຊ້ງານ Production</div>
+                    <div>🌏 ສະໜັບສະໜູນພາສາລາວ-ອັງກິດ | Multi-language Support</div>
+                    <div>🔒 ປອດໄພສູງ | Enterprise Security</div>
+                    <div>📱 Responsive Design | ໃຊ້ໄດ້ທຸກອຸປະກອນ</div>
+                </div>
+            </div>
+            <p class="text-xl mt-8">ວັນທີ: <span id="current-date"></span></p>
+        </div>
+    </div>
+
+    <!-- Slide 2: System Overview -->
+    <div class="slide bg-blue-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-blue-800">🎯 ພາບລວມລະບົບ</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="highlight">
+                    <h3 class="text-3xl font-bold mb-6 text-green-700">🎯 ຈຸດປະສົງຫຼັກ:</h3>
+                    <ul class="feature-list text-lg">
+                        <li>ຈັດການຂໍ້ມູນພະນັກງານແບບກໍາກັບ</li>
+                        <li>ອັດຕະໂນມັດການດໍາເນີນງານ HR ທັງໝົດ</li>
+                        <li>ເພີ່ມປະສິດທິພາບການບໍລິຫານຈັດການ</li>
+                        <li>ຫຼຸດຜ່ອນການເຮັດວຽກທີ່ຊໍ້າຊ້ອນ</li>
+                    </ul>
+                </div>
+                <div class="highlight">
+                    <h3 class="text-3xl font-bold mb-6 text-purple-700">📈 ຜົນປະໂຫຍດທາງທຸລະກິດ:</h3>
+                    <ul class="feature-list text-lg">
+                        <li>ຫຼຸດການເຮັດວຽກຄູ່ມື 80%</li>
+                        <li>ເພີ່ມຄວາມຖືກຕ້ອງຂອງຂໍ້ມູນ</li>
+                        <li>ລາຍງານ Real-time ແບບອັດຕະໂນມັດ</li>
+                        <li>ປະຫຍັດຄ່າໃຊ້ຈ່າຍດ້ານ HR</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="stats-grid mt-12">
+                <div class="stat-card">
+                    <h4 class="text-2xl font-bold">80%</h4>
+                    <p>ຫຼຸດການເຮັດວຽກຄູ່ມື</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="text-2xl font-bold">95%</h4>
+                    <p>ຫຼຸດຂໍ້ຜິດພາດ</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="text-2xl font-bold">90%</h4>
+                    <p>ປະຫຍັດເວລາ</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="text-2xl font-bold">24/7</h4>
+                    <p>ເຂົ້າເຖິງໄດ້ທຸກເວລາ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Technology Stack -->
+    <div class="slide bg-gray-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-gray-800">🏗️ ສະຖາປັດຕະຍະກຳເທັກໂນໂລຊີ</h2>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="bi bi-server text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Backend</h3>
+                    <ul class="text-sm">
+                        <li>Laravel 11.0</li>
+                        <li>PHP 8.2+</li>
+                        <li>MySQL 8.0</li>
+                        <li>Laravel Sanctum</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <i class="bi bi-palette text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Frontend</h3>
+                    <ul class="text-sm">
+                        <li>Tailwind CSS 3.3</li>
+                        <li>Alpine.js 3.13</li>
+                        <li>Chart.js 4.4</li>
+                        <li>Bootstrap Icons</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <i class="bi bi-shield-check text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Security</h3>
+                    <ul class="text-sm">
+                        <li>CSRF Protection</li>
+                        <li>XSS Prevention</li>
+                        <li>2FA Support</li>
+                        <li>Account Lockout</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <i class="bi bi-speedometer2 text-4xl text-purple-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Performance</h3>
+                    <ul class="text-sm">
+                        <li>Redis Caching</li>
+                        <li>Query Optimization</li>
+                        <li>Asset Bundling</li>
+                        <li>CDN Ready</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight mt-8">
+                <h3 class="text-2xl font-bold mb-4 text-center">🌟 ລັກສະນະພິເສດ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <i class="bi bi-globe text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Multi-Language</h4>
+                        <p>ພາສາລາວ-ອັງກິດ</p>
+                    </div>
+                    <div>
+                        <i class="bi bi-moon-stars text-3xl text-indigo-600 mb-2"></i>
+                        <h4 class="font-bold">Dark/Light Theme</h4>
+                        <p>ສະຫຼັບໂທນສີໄດ້</p>
+                    </div>
+                    <div>
+                        <i class="bi bi-phone text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Mobile Responsive</h4>
+                        <p>ໃຊ້ໄດ້ທຸກອຸປະກອນ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Core Modules Overview -->
+    <div class="slide bg-indigo-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-indigo-800">📦 ໂມດູນຫຼັກທັງ 7 ຂອງລະບົບ</h2>
+
+            <div class="module-grid">
+                <div class="module-card">
+                    <i class="bi bi-people-fill text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">👥 ການຈັດການພະນັກງານ</h3>
+                    <p class="text-sm mb-3">ຂໍ້ມູນພະນັກງານແບບສົມບູນ, ລະຫັດອັດຕະໂນມັດ, ຄຸ້ມຄອງເອກະສານ</p>
+                    <div class="text-xs bg-blue-100 p-2 rounded">
+                        ✅ 5 ປະເພດການເຮັດວຽກ<br>
+                        ✅ ຕິດຕາມໄລຍະທົດລອງ<br>
+                        ✅ ຈັດການເອກະສານ
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-building text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">🏢 ການຈັດການພະແນກ</h3>
+                    <p class="text-sm mb-3">ໂຄງສ້າງອົງກອນ, ງົບປະມານ, ຫົວໜ້າພະແນກ</p>
+                    <div class="text-xs bg-green-100 p-2 rounded">
+                        ✅ ພະແນກແມ່-ພະແນກລູກ<br>
+                        ✅ ຕິດຕາມງົບປະມານ<br>
+                        ✅ ທີ່ຕັ້ງສຳນັກງານ
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-calendar-check text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">🏖️ ການຈັດການລາພັກ</h3>
+                    <p class="text-sm mb-3">ຂັ້ນຕອນອະນຸມັດ 2 ຂັ້ນ, 6 ປະເພດລາພັກ</p>
+                    <div class="text-xs bg-purple-100 p-2 rounded">
+                        ✅ Multi-step Approval<br>
+                        ✅ ລາພັກປະຈຳປີ 21 ວັນ<br>
+                        ✅ ການເຊື່ອມໂຍງປະຕິທິນ
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-clock-history text-4xl text-orange-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">⏰ ການຈັດການເວລາເຮັດວຽກ</h3>
+                    <p class="text-sm mb-3">Check-in/out, ໂອເວີໄທ, GPS tracking</p>
+                    <div class="text-xs bg-orange-100 p-2 rounded">
+                        ✅ Real-time Tracking<br>
+                        ✅ ຄຳນວນໂອເວີໄທ<br>
+                        ✅ ສະຖິຕິປະຈຳເດືອນ
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-cash-stack text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">💰 ການຈັດການເງິນເດືອນ</h3>
+                    <p class="text-sm mb-3">ຄຳນວນອັດຕະໂນມັດ, 3 ສະກຸນເງິນ, PDF payslip</p>
+                    <div class="text-xs bg-green-100 p-2 rounded">
+                        ✅ ການຄຳນວນອັດຕະໂນມັດ<br>
+                        ✅ LAK, USD, THB<br>
+                        ✅ ໃບແຈ້ງເງິນເດືອນ PDF
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-star-fill text-4xl text-yellow-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">⭐ ການປະເມີນຜົນງານ</h3>
+                    <p class="text-sm mb-3">6 ເກນການປະເມີນ, ຂັ້ນຕອນຫຼາຍຂັ້ນ</p>
+                    <div class="text-xs bg-yellow-100 p-2 rounded">
+                        ✅ ການປະເມີນ 0-10<br>
+                        ✅ ເປົ້າໝາຍໄລຍະຕໍ່ໄປ<br>
+                        ✅ ຄຳເຫັນ 2 ທາງ
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <i class="bi bi-book text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">📚 ການຈັດການຝຶກອົບຮົມ</h3>
+                    <p class="text-sm mb-3">4 ປະເພດຝຶກອົບຮົມ, ໃບຢັ້ງຢືນດິຈິຕອນ</p>
+                    <div class="text-xs bg-indigo-100 p-2 rounded">
+                        ✅ ພາຍໃນ-ພາຍນອກ-ອອນລາຍ<br>
+                        ✅ ໃບຢັ້ງຢືນດິຈິຕອນ<br>
+                        ✅ ຕິດຕາມຄ່າໃຊ້ຈ່າຍ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Employee Management -->
+    <div class="slide bg-blue-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-blue-800">👥 ການຈັດການພະນັກງານ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">✨ ຄຸນສົມບັດຫຼັກ:</h3>
+                    <ul class="feature-list">
+                        <li>ຂໍ້ມູນພະນັກງານແບບສົມບູນ</li>
+                        <li>ລະຫັດພະນັກງານອັດຕະໂນມັດ (EMP000001)</li>
+                        <li>5 ປະເພດການເຮັດວຽກ</li>
+                        <li>ຄຸ້ມຄອງເອກະສານ</li>
+                        <li>ຕິດຕາມໄລຍະທົດລອງ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">📊 ຂໍ້ມູນທີ່ຈັດເກັບ:</h3>
+                    <ul class="feature-list">
+                        <li>ຂໍ້ມູນສ່ວນບຸກຄົນ | ສຸກເສີນ</li>
+                        <li>ການສຶກສາ | ປະສົບການ</li>
+                        <li>ຂໍ້ມູນທະນາຄານ | ລຸ່ມເລືອດ</li>
+                        <li>ພາບຖ່າຍ | ເອກະສານຢັ້ງຢືນ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mt-8">
+                <h3 class="text-xl font-bold mb-4 text-center">📋 5 ປະເພດການເຮັດວຽກ</h3>
+                <div class="grid grid-cols-5 gap-4">
+                    <div class="text-center p-4 bg-blue-100 rounded">
+                        <i class="bi bi-briefcase text-2xl text-blue-600"></i>
+                        <p class="mt-2 text-sm font-medium">Permanent</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-100 rounded">
+                        <i class="bi bi-file-earmark-text text-2xl text-green-600"></i>
+                        <p class="mt-2 text-sm font-medium">Contract</p>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-100 rounded">
+                        <i class="bi bi-clock text-2xl text-yellow-600"></i>
+                        <p class="mt-2 text-sm font-medium">Part-time</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-100 rounded">
+                        <i class="bi bi-mortarboard text-2xl text-purple-600"></i>
+                        <p class="mt-2 text-sm font-medium">Intern</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-100 rounded">
+                        <i class="bi bi-person-badge text-2xl text-orange-600"></i>
+                        <p class="mt-2 text-sm font-medium">Consultant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Leave Management -->
+    <div class="slide bg-green-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-green-800">🏖️ ການຈັດການການລາພັກ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">🔄 ຂັ້ນຕອນການອະນຸມັດ 2 ຂັ້ນ:</h3>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                1</div>
+                            <span class="font-medium">Manager Approval ✅</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                2</div>
+                            <span class="font-medium">Admin/HR Approval ✅</span>
+                        </div>
+                        <div class="bg-gray-100 p-3 rounded text-sm">
+                            <strong>Status Flow:</strong> pending_manager → pending_admin → approved
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">⚡ ລັກສະນະອັດຕະໂນມັດ:</h3>
+                    <ul class="feature-list">
+                        <li>ຄຳນວນວັນເຮັດວຽກ</li>
+                        <li>ຍອດລາພັກຄົງເຫຼືອ</li>
+                        <li>ການເຊື່ອມໂຍງປະຕິທິນ</li>
+                        <li>ກວດສອບການຊໍ້າກັນ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">📅 6 ປະເພດການລາພັກ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-blue-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-calendar-heart text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກປະຈຳປີ</h4>
+                        <p class="text-lg font-bold text-blue-600">21 ວັນ</p>
+                    </div>
+                    <div class="bg-red-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-thermometer-half text-3xl text-red-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກເຈັບປ່ວຍ</h4>
+                        <p class="text-lg font-bold text-red-600">14 ວັນ</p>
+                    </div>
+                    <div class="bg-pink-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-heart text-3xl text-pink-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກຄອບໝາກ</h4>
+                        <p class="text-lg font-bold text-pink-600">90/7 ວັນ</p>
+                    </div>
+                    <div class="bg-yellow-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-person text-3xl text-yellow-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກສ່ວນຕົວ</h4>
+                        <p class="text-lg font-bold text-yellow-600">5 ວັນ</p>
+                    </div>
+                    <div class="bg-orange-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-exclamation-triangle text-3xl text-orange-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກສຸກເສີນ</h4>
+                        <p class="text-lg font-bold text-orange-600">3 ວັນ</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg text-center">
+                        <i class="bi bi-calendar-x text-3xl text-gray-600 mb-2"></i>
+                        <h4 class="font-bold">ລາພັກພິເສດ</h4>
+                        <p class="text-lg font-bold text-gray-600">ຕາມກໍລະນີ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Payroll Management -->
+    <div class="slide bg-yellow-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-yellow-800">💰 ການຈັດການເງິນເດືອນ</h2>
+
+            <div class="highlight mb-8">
+                <h3 class="text-2xl font-bold mb-4 text-center text-green-700">🧮 ການຄຳນວນອັດຕະໂນມັດ</h3>
+                <div class="bg-white p-6 rounded-lg">
+                    <div class="text-center text-lg">
+                        <div class="mb-4">
+                            <span class="bg-blue-100 px-4 py-2 rounded">Basic Salary</span> +
+                            <span class="bg-green-100 px-4 py-2 rounded">Overtime</span> +
+                            <span class="bg-purple-100 px-4 py-2 rounded">Bonuses</span> +
+                            <span class="bg-yellow-100 px-4 py-2 rounded">Allowances</span> =
+                            <span class="bg-blue-500 text-white px-4 py-2 rounded font-bold">Gross Pay</span>
+                        </div>
+
+                        <div class="my-4 text-2xl">⬇️</div>
+
+                        <div class="mb-4">
+                            <span class="bg-red-100 px-4 py-2 rounded">Tax</span> +
+                            <span class="bg-orange-100 px-4 py-2 rounded">Social Security</span> +
+                            <span class="bg-pink-100 px-4 py-2 rounded">Other Deductions</span> =
+                            <span class="bg-red-500 text-white px-4 py-2 rounded font-bold">Total Deductions</span>
+                        </div>
+
+                        <div class="my-4 text-2xl">⬇️</div>
+
+                        <div>
+                            <span class="bg-blue-500 text-white px-4 py-2 rounded">Gross Pay</span> -
+                            <span class="bg-red-500 text-white px-4 py-2 rounded">Total Deductions</span> =
+                            <span class="bg-green-500 text-white px-6 py-3 rounded font-bold text-xl">NET SALARY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="highlight">
+                    <h3 class="text-xl font-bold mb-4 text-blue-700">💱 ສະກຸນເງິນ</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-100 p-3 rounded flex items-center">
+                            <span class="text-2xl mr-3">🇱🇦</span>
+                            <span class="font-bold">ກີບລາວ (LAK)</span>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded flex items-center">
+                            <span class="text-2xl mr-3">🇺🇸</span>
+                            <span class="font-bold">ໂດລາສະຫະລັດ (USD)</span>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded flex items-center">
+                            <span class="text-2xl mr-3">🇹🇭</span>
+                            <span class="font-bold">ບາດໄທ (THB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-xl font-bold mb-4 text-purple-700">🔄 ຂັ້ນຕອນອະນຸມັດ</h3>
+                    <div class="space-y-3">
+                        <div class="bg-gray-100 p-3 rounded">📝 Draft</div>
+                        <div class="text-center">⬇️</div>
+                        <div class="bg-blue-100 p-3 rounded">✅ Approved</div>
+                        <div class="text-center">⬇️</div>
+                        <div class="bg-green-100 p-3 rounded">💰 Paid</div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-xl font-bold mb-4 text-orange-700">📄 ລັກສະນະພິເສດ</h3>
+                    <ul class="feature-list">
+                        <li>ສ້າງໃບແຈ້ງເງິນເດືອນ PDF</li>
+                        <li>ປະມວນຜົນລູກຈ້າງທັງໝົດ</li>
+                        <li>ສົ່ງອີເມວອັດຕະໂນມັດ</li>
+                        <li>ການຄິດໄລ່ພາສີອັດຕະໂນມັດ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: RBAC System -->
+    <div class="slide bg-purple-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-purple-800">🔒 ລະບົບຄວບຄຸມການເຂົ້າເຖິງ (RBAC)</h2>
+
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold mb-4">👨‍💼 6 ຂັ້ນການເຂົ້າເຖິງ (108 Permissions ທັງໝົດ)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="role-card border-l-4 border-red-500">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-red-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-shield-fill-exclamation"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-red-700">Admin</h4>
+                            <p class="text-sm text-gray-600">ຜູ້ບໍລິຫານ</p>
+                        </div>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded text-sm">
+                        <strong>108 Permissions</strong><br>
+                        • ຄວບຄຸມລະບົບທັງໝົດ<br>
+                        • ຈັດການຜູ້ໃຊ້ແລະສິດທິ<br>
+                        • ການຕັ້ງຄ່າລະບົບ
+                    </div>
+                </div>
+
+                <div class="role-card border-l-4 border-orange-500">
+                    <div class="flex items-center mb-3">
+                        <div
+                            class="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-person-badge-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-orange-700">HR Manager</h4>
+                            <p class="text-sm text-gray-600">ຜູ້ຈັດການ HR</p>
+                        </div>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded text-sm">
+                        <strong>40 Permissions</strong><br>
+                        • ຈັດການວົງຈອນຊີວິດພະນັກງານ<br>
+                        • ອະນຸມັດເງິນເດືອນ<br>
+                        • ອະນຸມັດລາພັກຂັ້ນສຸດທ້າຍ
+                    </div>
+                </div>
+
+                <div class="role-card border-l-4 border-yellow-500">
+                    <div class="flex items-center mb-3">
+                        <div
+                            class="bg-yellow-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-yellow-700">HR Staff</h4>
+                            <p class="text-sm text-gray-600">ພະນັກງານ HR</p>
+                        </div>
+                    </div>
+                    <div class="bg-yellow-100 p-3 rounded text-sm">
+                        <strong>25 Permissions</strong><br>
+                        • ຈັດການຂໍ້ມູນພະນັກງານ<br>
+                        • ປະມວນຜົນຄຳຂໍລາພັກ<br>
+                        • ການຈັດການເອກະສານ
+                    </div>
+                </div>
+
+                <div class="role-card border-l-4 border-blue-500">
+                    <div class="flex items-center mb-3">
+                        <div
+                            class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-blue-700">Manager</h4>
+                            <p class="text-sm text-gray-600">ຜູ້ຈັດການພະແນກ</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded text-sm">
+                        <strong>15 Permissions</strong><br>
+                        • ຄຸ້ມຄອງສະມາຊິກທີມ<br>
+                        • ອະນຸມັດລາພັກ (ຂັ້ນທີ 1)<br>
+                        • ສ້າງ Performance Review
+                    </div>
+                </div>
+
+                <div class="role-card border-l-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <div
+                            class="bg-green-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-green-700">Employee</h4>
+                            <p class="text-sm text-gray-600">ພະນັກງານທົ່ວໄປ</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded text-sm">
+                        <strong>10 Permissions</strong><br>
+                        • ເບິ່ງ/ແກ້ໄຂຂໍ້ມູນສ່ວນຕົວ<br>
+                        • ສົ່ງຄຳຂໍລາພັກ<br>
+                        • ເຂົ້າເຖິງໃບແຈ້ງເງິນເດືອນ
+                    </div>
+                </div>
+
+                <div class="role-card border-l-4 border-gray-500">
+                    <div class="flex items-center mb-3">
+                        <div
+                            class="bg-gray-500 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-700">Viewer</h4>
+                            <p class="text-sm text-gray-600">ຜູ້ເບິ່ງ</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded text-sm">
+                        <strong>10 Permissions</strong><br>
+                        • ເບິ່ງຂໍ້ມູນພື້ນຖານ<br>
+                        • ເຂົ້າເຖິງລາຍງານ (ຈຳກັດ)<br>
+                        • ບໍ່ສາມາດແກ້ໄຂໄດ້
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Advanced Security -->
+    <div class="slide bg-red-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-red-800">🛡️ ຄວາມປອດໄພຂັ້ນສູງ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-red-700">🔒 Multi-Layer Security:</h3>
+                    <ul class="feature-list">
+                        <li>CSRF Token Protection</li>
+                        <li>XSS Input Sanitization</li>
+                        <li>SQL Injection Prevention</li>
+                        <li>Rate Limiting Middleware</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">🔐 Authentication & Authorization:</h3>
+                    <ul class="feature-list">
+                        <li>Account Lockout (5 failed attempts)</li>
+                        <li>Password Complexity Rules</li>
+                        <li>90-day Password Rotation</li>
+                        <li>2FA Support (TOTP)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">🚨 Security Headers</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-100 p-4 rounded">
+                        <i class="bi bi-shield-check text-2xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">X-Frame-Options</h4>
+                        <p class="text-sm">ປ້ອງກັນ Clickjacking</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded">
+                        <i class="bi bi-file-earmark-lock text-2xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Content-Security-Policy</h4>
+                        <p class="text-sm">ຄວບຄຸມການໂຫລດເນື້ອໃສ</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded">
+                        <i class="bi bi-lock text-2xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Strict-Transport-Security</h4>
+                        <p class="text-sm">ບັງຄັບໃຊ້ HTTPS</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded">
+                        <i class="bi bi-bug text-2xl text-red-600 mb-2"></i>
+                        <h4 class="font-bold">X-XSS-Protection</h4>
+                        <p class="text-sm">ປ້ອງກັນ XSS Attacks</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-green-700">📊 Audit Trail</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <i class="bi bi-journal-text text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Activity Logging</h4>
+                        <p class="text-sm">ບັນທຶກການເຮັດວຽກທັງໝົດ</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="bi bi-clock-history text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Timestamp Tracking</h4>
+                        <p class="text-sm">ຕິດຕາມເວລາທີ່ແນ່ນອນ</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="bi bi-person-lines-fill text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">User Action History</h4>
+                        <p class="text-sm">ປະຫວັດການເຮັດວຽກຂອງຜູ້ໃຊ້</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="bi bi-arrow-repeat text-3xl text-orange-600 mb-2"></i>
+                        <h4 class="font-bold">Data Change Monitoring</h4>
+                        <p class="text-sm">ຕິດຕາມການປ່ຽນແປງຂໍ້ມູນ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Multi-language Support -->
+    <div class="slide bg-indigo-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-indigo-800">🌍 Multi-Language & Localization</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">🇱🇦 ການຮອງຮັບພາສາລາວ:</h3>
+                    <ul class="feature-list">
+                        <li>UTF8MB4 Database Encoding</li>
+                        <li>ການສະແດງຜົນພາສາລາວທີ່ຖືກຕ້ອງ</li>
+                        <li>ການແປພາສາຄຳສັບ 100+ ຄຳ</li>
+                        <li>ປະຕິທິນລາວແລະວັດທະນະທຳທ້ອງຖິ່ນ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">🌐 ການສະຫຼັບພາສາ:</h3>
+                    <ul class="feature-list">
+                        <li>Session-based Language Switching</li>
+                        <li>ຄວາມຊອບສ່ວນຕົວຖາວອນ</li>
+                        <li>ລົບແບັກພາສາອັງກິດ</li>
+                        <li>ການຈັດຮູບແບບເວລາ/ສະກຸນເງິນ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">🗣️ ການສະໜັບສະໜູນພາສາ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="text-center">
+                        <div class="bg-green-100 p-6 rounded-lg">
+                            <span class="text-6xl mb-4 block">🇱🇦</span>
+                            <h4 class="text-2xl font-bold text-green-700 mb-2">ພາສາລາວ</h4>
+                            <p class="text-gray-600">ພາສາຫຼັກສຳລັບຜູ້ໃຊ້ໃນລາວ</p>
+                            <div class="mt-4 text-sm bg-green-50 p-3 rounded">
+                                <strong>ລັກສະນະພິເສດ:</strong><br>
+                                • ຕົວອັກສອນລາວທີ່ສວຍງາມ<br>
+                                • ການຈັດຮູບແບບວັນທີລາວ<br>
+                                • ສະກຸນເງິນກີບລາວ (LAK)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="bg-blue-100 p-6 rounded-lg">
+                            <span class="text-6xl mb-4 block">🇺🇸</span>
+                            <h4 class="text-2xl font-bold text-blue-700 mb-2">English</h4>
+                            <p class="text-gray-600">International standard language</p>
+                            <div class="mt-4 text-sm bg-blue-50 p-3 rounded">
+                                <strong>Features:</strong><br>
+                                • Professional terminology<br>
+                                • International date formats<br>
+                                • Multi-currency support
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-purple-700">⚙️ ການຕັ້ງຄ່າທ້ອງຖິ່ນ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-clock text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Timezone</h4>
+                        <p class="text-sm">Asia/Vientiane</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-currency-exchange text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Currency</h4>
+                        <p class="text-sm">LAK (ກີບລາວ) ເປັນຫຼັກ</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-calendar text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Calendar</h4>
+                        <p class="text-sm">ປະຕິທິນລາວ & ສາກົນ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Dashboard & Analytics -->
+    <div class="slide bg-cyan-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-cyan-800">📊 Dashboard & Analytics</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">📈 Real-time KPIs:</h3>
+                    <ul class="feature-list">
+                        <li>ຈຳນວນພະນັກງານທັງໝົດ</li>
+                        <li>ຈຳນວນພະແນກ</li>
+                        <li>ຄຳຂໍທີ່ລໍຖ້າອະນຸມັດ</li>
+                        <li>ສະຖິຕິການເຮັດວຽກວັນນີ້</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">🔍 Role-based Data Filtering:</h3>
+                    <ul class="feature-list">
+                        <li>ຂໍ້ມູນທີ່ກອງຕາມສິດທິ</li>
+                        <li>Dashboard ທີ່ປັບແຕ່ງໄດ້</li>
+                        <li>ການເຂົ້າເຖິງແບບ Real-time</li>
+                        <li>Mobile Responsive Design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">📊 Visual Analytics (Chart.js Integration)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="chart-placeholder">
+                        <div class="text-center">
+                            <i class="bi bi-bar-chart text-4xl text-blue-500 mb-2"></i>
+                            <p class="font-bold">ກຣາບການເຮັດວຽກ</p>
+                            <p class="text-sm text-gray-600">Attendance Trends Over Time</p>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div class="text-center">
+                            <i class="bi bi-pie-chart text-4xl text-green-500 mb-2"></i>
+                            <p class="font-bold">ການແຈກຢາຍພະນັກງານ</p>
+                            <p class="text-sm text-gray-600">Employees by Department</p>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div class="text-center">
+                            <i class="bi bi-graph-up text-4xl text-purple-500 mb-2"></i>
+                            <p class="font-bold">ທ່າອ່ຽງການລາພັກ</p>
+                            <p class="text-sm text-gray-600">Leave Requests Trends</p>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div class="text-center">
+                            <i class="bi bi-cash-stack text-4xl text-orange-500 mb-2"></i>
+                            <p class="font-bold">ການປຽບທຽບເງິນເດືອນ</p>
+                            <p class="text-sm text-gray-600">Salary Comparison</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-indigo-700">🎯 Dashboard Features</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-lightning-charge text-3xl text-yellow-600 mb-2"></i>
+                        <h4 class="font-bold">Real-time Updates</h4>
+                        <p class="text-sm">ອັບເດດຂໍ້ມູນທັນທີ</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-sliders text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Customizable</h4>
+                        <p class="text-sm">ປັບແຕ່ງຕາມຕ້ອງການ</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-phone text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Mobile Friendly</h4>
+                        <p class="text-sm">ໃຊ້ໄດ້ໃນມືຖື</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-eye text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Role-based View</h4>
+                        <p class="text-sm">ສະແດງຕາມສິດທິ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Export & Reporting -->
+    <div class="slide bg-emerald-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-emerald-800">📋 Export & Reporting</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">📄 Excel Export Features:</h3>
+                    <ul class="feature-list">
+                        <li>ການຈັດຮູບແບບແບບມືອາຊີບ</li>
+                        <li>ຂອບແລະແຖວສະຫຼັບສີ</li>
+                        <li>ການກອງຂໍ້ມູນທີ່ນຳໃຊ້</li>
+                        <li>ການສົ່ງອອກຂໍ້ມູນໂຕຫຍັງ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-red-700">📑 PDF Generation:</h3>
+                    <ul class="feature-list">
+                        <li>ໃບແຈ້ງເງິນເດືອນແບບມືອາຊີບ</li>
+                        <li>ລາຍງານພະນັກງານ</li>
+                        <li>ເອກະສານ HR ຕ່າງໆ</li>
+                        <li>ໂລໂກ້ບໍລິສັດແລະການອອກແບບ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">📊 ປະເພດລາຍງານທີ່ສະໜັບສະໜູນ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-people text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold mb-2">ລາຍງານພະນັກງານ</h4>
+                        <ul class="text-sm text-left">
+                            <li>• ຂໍ້ມູນພຶ້ນຖານ</li>
+                            <li>• ຂໍ້ມູນການຕິດຕໍ່</li>
+                            <li>• ສະຖານະການເຮັດວຽກ</li>
+                            <li>• ປະວັດການເຮັດວຽກ</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-clock-history text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold mb-2">ລາຍງານການເຮັດວຽກ</h4>
+                        <ul class="text-sm text-left">
+                            <li>• ເວລາເຂົ້າ-ອອກ</li>
+                            <li>• ໂອເວີໄທ</li>
+                            <li>• ການມາສາຍ</li>
+                            <li>• ສະຖິຕິປະຈຳເດືອນ</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <i class="bi bi-cash-stack text-4xl text-purple-600 mb-3"></i>
+                        <h4 class="font-bold mb-2">ລາຍງານເງິນເດືອນ</h4>
+                        <ul class="text-sm text-left">
+                            <li>• ໃບແຈ້ງເງິນເດືອນ</li>
+                            <li>• ສະຫຼຸບຄ່າຈ້າງ</li>
+                            <li>• ການຫັກພາສີ</li>
+                            <li>• ປະກັນສັງຄົມ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-orange-700">🔍 Advanced Filtering:</h3>
+                    <ul class="feature-list">
+                        <li>ການກອງຕາມວັນທີ</li>
+                        <li>ການເລືອກພະແນກ</li>
+                        <li>ສະຖານະການເຮັດວຽກ</li>
+                        <li>ການຄົ້ນຫາແບບລະອຽດ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">⚡ Bulk Operations:</h3>
+                    <ul class="feature-list">
+                        <li>ສ້າງໃບແຈ້ງເງິນເດືອນຫຼາຍໃບ</li>
+                        <li>ລາຍງານພະນັກງານທັງໝົດ</li>
+                        <li>ການສົ່ງອີເມວຫຼາຍຄົນ</li>
+                        <li>ການນຳເຂົ້າຂໍ້ມູນຈາກ Excel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Business Benefits -->
+    <div class="slide bg-green-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-green-800">💼 ຄຸນຄ່າທາງທຸລະກິດ</h2>
+
+            <div class="stats-grid mb-12">
+                <div class="stat-card">
+                    <i class="bi bi-lightning text-4xl mb-3"></i>
+                    <h4 class="text-3xl font-bold">80%</h4>
+                    <p>ຫຼຸດການເຮັດວຽກຄູ່ມື</p>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-speedometer2 text-4xl mb-3"></i>
+                    <h4 class="text-3xl font-bold">300%</h4>
+                    <p>ເພີ່ມປະສິດທິພາບ</p>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-shield-check text-4xl mb-3"></i>
+                    <h4 class="text-3xl font-bold">95%</h4>
+                    <p>ຫຼຸດຂໍ້ຜິດພາດ</p>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-clock text-4xl mb-3"></i>
+                    <h4 class="text-3xl font-bold">90%</h4>
+                    <p>ປະຫຍັດເວລາ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">⚡ ປະສິດທິພາບການດຳເນີນງານ:</h3>
+                    <ul class="feature-list">
+                        <li>ຫຼຸດການເຮັດວຽກຄູ່ມື HR 80%</li>
+                        <li>ການເຂົ້າເຖິງຂໍ້ມູນແບບ Real-time</li>
+                        <li>ຖານຂໍ້ມູນພະນັກງານທີ່ຈັດກໍາກັບ</li>
+                        <li>ຂະບວນການອະນຸມັດອັດຕະໂນມັດ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">📋 ການປະຕິບັດຕາມກົດລະບຽບ:</h3>
+                    <ul class="feature-list">
+                        <li>Audit Trail ແບບສົມບູນ</li>
+                        <li>ຄວາມປອດໄພຕາມບົດບາດ</li>
+                        <li>ການຈັດການເອກະສານ</li>
+                        <li>ການສົ່ງອອກສຳລັບລາຍງານກົດໝາຍ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">💰 ການປະຫຍັດຄ່າໃຊ້ຈ່າຍ:</h3>
+                    <ul class="feature-list">
+                        <li>ຫຼຸດການໃຊ້ເຈ້ຍ</li>
+                        <li>ການປະມວນຜົນເງິນເດືອນອັດຕະໂນມັດ</li>
+                        <li>Portal ທຳເຮັດເອງຂອງພະນັກງານ</li>
+                        <li>ສະຖາປັດຕະຍະກະທີ່ຂະຫຍາຍໄດ້</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-orange-700">🎯 ຄຸນຄ່າຍຸດທະສາດ:</h3>
+                    <ul class="feature-list">
+                        <li>ການຕັດສິນໃຈແບບ Data-Driven</li>
+                        <li>Self-Service Portal ເພີ່ມຄວາມພໍໃຈ</li>
+                        <li>ການເຂົ້າເຖິງແບບມືຖື</li>
+                        <li>ການຮອງຮັບ Multi-language</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Unique Features -->
+    <div class="slide bg-purple-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-purple-800">🌟 ລັກສະນະພິເສດທີ່ເປັນເອກະລັກ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">🇱🇦 ຄວາມເປັນເລີດດ້ານ Localization:</h3>
+                    <ul class="feature-list">
+                        <li>ການຮອງຮັບພາສາລາວໃນຊັ້ນທີ່ຫນຶ່ງ</li>
+                        <li>UTF8MB4 Implementation ແບບສົມບູນ</li>
+                        <li>ການປັບຕົວຕາມວັດທະນະທຳ</li>
+                        <li>ປະຕິທິນລາວແລະທຸລະກິດທ້ອງຖິ່ນ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-red-700">🔒 Advanced Security Model:</h3>
+                    <ul class="feature-list">
+                        <li>Progressive Security</li>
+                        <li>Account Lockout ທີ່ຕັ້ງຄ່າໄດ້</li>
+                        <li>ນະໂຍບາຍລະຫັດຜ່ານ</li>
+                        <li>2FA Ready (TOTP Support)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">🏗️ Scalability Architecture</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-hdd-stack text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold">Cache-First Design</h4>
+                        <p class="text-sm">ການເກັບໃສ່ລະບົບ Intelligent</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-puzzle text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold">ໂຄງສ້າງແບບ Modular</h4>
+                        <p class="text-sm">ເພີ່ມຄຸນສົມບັດໄດ້ງ່າຍ</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <i class="bi bi-api text-4xl text-purple-600 mb-3"></i>
+                        <h4 class="font-bold">API-Ready</h4>
+                        <p class="text-sm">ສຳລັບ Mobile Apps</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-100 rounded-lg">
+                        <i class="bi bi-building text-4xl text-orange-600 mb-3"></i>
+                        <h4 class="font-bold">Multi-tenant Capable</h4>
+                        <p class="text-sm">ຮອງຮັບຫຼາຍອົງກອນ</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-green-700">⚡ Performance Excellence</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-lightning-charge text-3xl text-yellow-600 mb-2"></i>
+                        <h4 class="font-bold">Fast Loading</h4>
+                        <p class="text-sm">ໂຫຼດໄວດ້ວຍ Caching</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-search text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Query Optimization</h4>
+                        <p class="text-sm">ການສອບຖາມທີ່ປັບປຸງ</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-boxes text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Asset Bundling</h4>
+                        <p class="text-sm">ການຮວບຮວມໄຟລ໌</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-cloud text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">CDN Ready</h4>
+                        <p class="text-sm">ພ້ອມ Content Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Implementation -->
+    <div class="slide bg-orange-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-orange-800">🚀 ການປະຕິບັດ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">📋 ຂັ້ນຕອນການຕິດຕັ້ງ:</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded flex items-center">
+                            <div
+                                class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">
+                                1</div>
+                            <span>Server Requirements Analysis</span>
+                        </div>
+                        <div class="bg-white p-3 rounded flex items-center">
+                            <div
+                                class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">
+                                2</div>
+                            <span>Database Setup & Migration</span>
+                        </div>
+                        <div class="bg-white p-3 rounded flex items-center">
+                            <div
+                                class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">
+                                3</div>
+                            <span>System Configuration</span>
+                        </div>
+                        <div class="bg-white p-3 rounded flex items-center">
+                            <div
+                                class="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">
+                                4</div>
+                            <span>User Account Creation</span>
+                        </div>
+                        <div class="bg-white p-3 rounded flex items-center">
+                            <div
+                                class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">
+                                5</div>
+                            <span>Data Import & Training</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">⏰ Timeline:</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-100 p-3 rounded">
+                            <h4 class="font-bold text-blue-700">ວິເຄາະ: 1-2 ສັປດາ</h4>
+                            <p class="text-sm">Requirements & System Design</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded">
+                            <h4 class="font-bold text-green-700">ການຕິດຕັ້ງ: 1 ສັປດາ</h4>
+                            <p class="text-sm">Installation & Configuration</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded">
+                            <h4 class="font-bold text-purple-700">ການທົດສອບ: 1 ສັປດາ</h4>
+                            <p class="text-sm">Testing & Quality Assurance</p>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded">
+                            <h4 class="font-bold text-orange-700">ການຝຶກອົບຮົມ: 1 ສັປດາ</h4>
+                            <p class="text-sm">User Training & Documentation</p>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded">
+                            <h4 class="font-bold text-yellow-700">Go-Live: 1 ວັນ</h4>
+                            <p class="text-sm">Production Deployment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">💻 Server Requirements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-gray-100 rounded">
+                        <i class="bi bi-code-slash text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">PHP 8.2+</h4>
+                        <p class="text-sm">Modern PHP Version</p>
+                    </div>
+                    <div class="text-center p-4 bg-gray-100 rounded">
+                        <i class="bi bi-database text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">MySQL 8.0+</h4>
+                        <p class="text-sm">Database Server</p>
+                    </div>
+                    <div class="text-center p-4 bg-gray-100 rounded">
+                        <i class="bi bi-server text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Web Server</h4>
+                        <p class="text-sm">Apache/Nginx</p>
+                    </div>
+                    <div class="text-center p-4 bg-gray-100 rounded">
+                        <i class="bi bi-shield-lock text-3xl text-orange-600 mb-2"></i>
+                        <h4 class="font-bold">SSL Certificate</h4>
+                        <p class="text-sm">Security Required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Performance Reviews -->
+    <div class="slide bg-yellow-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-yellow-800">⭐ ການປະເມີນຜົນການເຮັດວຽກ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-700">📋 ເກນການປະເມີນ (0-10):</h3>
+                    <ul class="feature-list">
+                        <li>ການບັນລຸເປົ້າໝາຍ</li>
+                        <li>ທັກສະດ້ານເທັກນິກ</li>
+                        <li>ທັກສະການສື່ສານ</li>
+                        <li>ການເຮັດວຽກເປັນທີມ</li>
+                        <li>ຄວາມເປັນຜູ້ນຳ | ຄວາມກ້າວຫນ້າ</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">🔄 ຂັ້ນຕອນການປະເມີນ:</h3>
+                    <div class="space-y-3">
+                        <div class="bg-gray-100 p-3 rounded">📝 Draft</div>
+                        <div class="text-center">⬇️</div>
+                        <div class="bg-yellow-100 p-3 rounded">👤 Pending Employee</div>
+                        <div class="text-center">⬇️</div>
+                        <div class="bg-blue-100 p-3 rounded">👨‍💼 Pending Manager</div>
+                        <div class="text-center">⬇️</div>
+                        <div class="bg-green-100 p-3 rounded">✅ Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">🎯 ການປະເມີນຜົນ 360 ອົງສາ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-bullseye text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold">ເປົ້າໝາຍແລະພັດທະນາ</h4>
+                        <ul class="text-sm text-left mt-3">
+                            <li>• ເປົ້າໝາຍໄລຍະຕໍ່ໄປ</li>
+                            <li>• ແຜນພັດທະນາຄວາມສາມາດ</li>
+                            <li>• ການຝຶກອົບຮົມທີ່ແນະນຳ</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-chat-dots text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold">ຄຳເຫັນ 2 ທາງ</h4>
+                        <ul class="text-sm text-left mt-3">
+                            <li>• ຄຳເຫັນຜູ້ຈັດການ</li>
+                            <li>• ຄຳເຫັນພະນັກງານ</li>
+                            <li>• ການສົນທະນາແບບເປີດ</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <i class="bi bi-graph-up text-4xl text-purple-600 mb-3"></i>
+                        <h4 class="font-bold">ການຕິດຕາມຄວາມກ້າວໜ້າ</h4>
+                        <ul class="text-sm text-left mt-3">
+                            <li>• ການປຽບທຽບກັບເກົ່າ</li>
+                            <li>• ດັດຊະນີການພັດທະນາ</li>
+                            <li>• ແຜນການປັບປຸງ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Training Management -->
+    <div class="slide bg-indigo-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-indigo-800">📚 ການຈັດການການຝຶກອົບຮົມ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">🎓 ປະເພດການຝຶກອົບຮົມ:</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-100 p-3 rounded text-center">
+                            <i class="bi bi-building text-2xl text-blue-600 mb-2"></i>
+                            <h4 class="font-bold">ພາຍໃນ</h4>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded text-center">
+                            <i class="bi bi-globe text-2xl text-green-600 mb-2"></i>
+                            <h4 class="font-bold">ພາຍນອກ</h4>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded text-center">
+                            <i class="bi bi-laptop text-2xl text-purple-600 mb-2"></i>
+                            <h4 class="font-bold">ອອນລາຍ</h4>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded text-center">
+                            <i class="bi bi-award text-2xl text-orange-600 mb-2"></i>
+                            <h4 class="font-bold">ການຢັ້ງຢືນ</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">📊 ການຕິດຕາມ:</h3>
+                    <ul class="feature-list">
+                        <li>ການລົງທະບຽນ</li>
+                        <li>ສະຖານະການສຳເລັດ</li>
+                        <li>ຄ່າໃຊ້ຈ່າຍການຝຶກອົບຮົມ</li>
+                        <li>ການປະເມີນຜົນການຝຶກອົບຮົມ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">🏆 ການຈັດການໃບຢັ້ງຢືນ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg">
+                        <i class="bi bi-file-earmark-check text-4xl mb-3"></i>
+                        <h4 class="font-bold">ໃບຢັ້ງຢືນດິຈິຕອນ</h4>
+                        <p class="text-sm mt-2">ສ້າງໃບຢັ້ງຢືນອັດຕະໂນມັດ</p>
+                    </div>
+
+                    <div class="text-center p-4 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg">
+                        <i class="bi bi-calendar-event text-4xl mb-3"></i>
+                        <h4 class="font-bold">ການຕິດຕາມໄລຍະສິ້ນສຸດ</h4>
+                        <p class="text-sm mt-2">ແຈ້ງເຕືອນການໝົດກຳໜົດ</p>
+                    </div>
+
+                    <div class="text-center p-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg">
+                        <i class="bi bi-link-45deg text-4xl mb-3"></i>
+                        <h4 class="font-bold">ເຊື່ອມໂຍງ Performance Review</h4>
+                        <p class="text-sm mt-2">ປະເມີນຜົນກັບການຝຶກອົບຮົມ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Dark/Light Theme -->
+    <div class="slide bg-gray-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-gray-800">🎨 Dark/Light Theme Support</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-gray-900 text-white p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="bi bi-moon-stars text-yellow-400 mr-3"></i>
+                        🌙 Dark Mode Support
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>✅ ການກວດສອບການຕັ້ງຄ່າລະບົບອັດຕະໂນມັດ</li>
+                        <li>✅ ການສະຫຼັບໂທນສີດ້ວຍຕົນເອງ</li>
+                        <li>✅ LocalStorage Preference Storage</li>
+                        <li>✅ ທັມນີນສີທີ່ອອກແບບມາຢ່າງດີ</li>
+                    </ul>
+
+                    <div class="mt-6 p-4 bg-gray-800 rounded">
+                        <h4 class="font-bold mb-2">🖥️ ຕົວຢ່າງ Dark Mode:</h4>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="bg-gray-700 px-2 py-1 rounded">Header</span>
+                            <span class="bg-gray-600 px-2 py-1 rounded">Content</span>
+                            <span class="bg-blue-600 px-2 py-1 rounded">Button</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white text-gray-800 p-6 rounded-lg shadow-lg border">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="bi bi-sun text-yellow-500 mr-3"></i>
+                        🌞 Light Mode Features
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>✅ ຄວາມກະຈ່າງສູງສຳລັບການເຮັດວຽກ</li>
+                        <li>✅ ພິມຂໍ້ຄວາມທີ່ອ່ານໄດ້ງ່າຍ</li>
+                        <li>✅ ສີສັນທີ່ສົບຕາ</li>
+                        <li>✅ ການແຍກແຍະເນື້ອໃສທີ່ຊັດເຈນ</li>
+                    </ul>
+
+                    <div class="mt-6 p-4 bg-gray-100 rounded">
+                        <h4 class="font-bold mb-2">☀️ ຕົວຢ່າງ Light Mode:</h4>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="bg-gray-200 px-2 py-1 rounded">Header</span>
+                            <span class="bg-white border px-2 py-1 rounded">Content</span>
+                            <span class="bg-blue-500 text-white px-2 py-1 rounded">Button</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">⚡ Technical Implementation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-code-square text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold">CSS Custom Properties</h4>
+                        <p class="text-sm">Dynamic color variables</p>
+                    </div>
+
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-palette text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold">Tailwind CSS Integration</h4>
+                        <p class="text-sm">Utility-first approach</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Technical Architecture -->
+    <div class="slide bg-slate-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-slate-800">🛠️ ສະຖາປັດຕະຍະກຳເທັກນິກ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">🏗️ Code Architecture:</h3>
+                    <ul class="feature-list">
+                        <li>MVC Pattern (Model-View-Controller)</li>
+                        <li>Repository Pattern (CacheService)</li>
+                        <li>Service Layer (Business Logic)</li>
+                        <li>Observer Pattern (Model Events)</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-green-700">💾 Database Excellence:</h3>
+                    <ul class="feature-list">
+                        <li>Normalized Structure (3NF)</li>
+                        <li>Soft Deletes (ຮັກສາຂໍ້ມູນ)</li>
+                        <li>Foreign Key Constraints</li>
+                        <li>Migration System ທີ່ມີການຄວບຄຸມເວີຊັ່ນ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">🌐 API Architecture</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-diagram-3 text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold">RESTful Design</h4>
+                        <p class="text-sm">Standard HTTP methods</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-shield-lock text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold">Sanctum Authentication</h4>
+                        <p class="text-sm">Token-based security</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <i class="bi bi-speedometer text-4xl text-purple-600 mb-3"></i>
+                        <h4 class="font-bold">Rate Limiting</h4>
+                        <p class="text-sm">API endpoint protection</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-100 rounded-lg">
+                        <i class="bi bi-globe text-4xl text-orange-600 mb-3"></i>
+                        <h4 class="font-bold">CORS Support</h4>
+                        <p class="text-sm">Cross-origin requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-purple-700">⚡ Performance Optimizations</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-lightning-charge text-3xl text-yellow-600 mb-2"></i>
+                        <h4 class="font-bold">Caching</h4>
+                        <p class="text-sm">Redis/File (1-hour TTL)</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-arrow-repeat text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Eager Loading</h4>
+                        <p class="text-sm">N+1 Prevention</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-search text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Query Optimization</h4>
+                        <p class="text-sm">Indexed queries</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-boxes text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Asset Bundling</h4>
+                        <p class="text-sm">Vite optimization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 20: Integration Capabilities -->
+    <div class="slide bg-teal-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-teal-800">🔗 ຄວາມສາມາດການເຊື່ອມໂຍງ</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-teal-700">📧 ການຊັ່ນເຊື່ອມ:</h3>
+                    <ul class="feature-list">
+                        <li>Email System (SMTP)</li>
+                        <li>File Storage (Local/Cloud)</li>
+                        <li>Payment Gateway Ready</li>
+                        <li>LDAP Integration Capability</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">🔌 API Integration:</h3>
+                    <ul class="feature-list">
+                        <li>RESTful APIs ສຳລັບ Mobile Apps</li>
+                        <li>Third-party System Integration</li>
+                        <li>Webhook Support</li>
+                        <li>Real-time Notifications</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">📊 Data Migration</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <i class="bi bi-file-earmark-excel text-4xl text-green-600 mb-3"></i>
+                        <h4 class="font-bold">Excel Import/Export</h4>
+                        <p class="text-sm">ນຳເຂົ້າ-ສົ່ງອອກຂໍ້ມູນ</p>
+                    </div>
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <i class="bi bi-arrow-left-right text-4xl text-blue-600 mb-3"></i>
+                        <h4 class="font-bold">Legacy System Integration</h4>
+                        <p class="text-sm">ເຊື່ອມໂຍງລະບົບເກົ່າ</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-purple-700">🔐 Security Integration</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-key text-3xl text-red-600 mb-2"></i>
+                        <h4 class="font-bold">Single Sign-On</h4>
+                        <p class="text-sm">SSO Ready</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-building text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">LDAP/AD</h4>
+                        <p class="text-sm">Directory Services</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-shield-check text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">OAuth 2.0</h4>
+                        <p class="text-sm">Modern Auth</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-award text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">Enterprise Security</h4>
+                        <p class="text-sm">Standards Compliance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 21: Support & Maintenance -->
+    <div class="slide bg-rose-50 items-center justify-center p-8">
+        <div class="max-w-6xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-rose-800">📞 Support & Maintenance</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-rose-700">🛠️ Ongoing Support:</h3>
+                    <ul class="feature-list">
+                        <li>24/7 Technical Support</li>
+                        <li>Regular System Updates</li>
+                        <li>Security Patches</li>
+                        <li>Performance Monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">📚 Training & Documentation:</h3>
+                    <ul class="feature-list">
+                        <li>User Manual (ພາສາລາວ-ອັງກິດ)</li>
+                        <li>Admin Training Sessions</li>
+                        <li>Video Tutorials</li>
+                        <li>Best Practices Guide</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">📈 Future Enhancements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="text-center p-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg">
+                        <i class="bi bi-phone text-4xl mb-3"></i>
+                        <h4 class="font-bold">Mobile App Development</h4>
+                        <p class="text-sm mt-2">iOS/Android Applications</p>
+                    </div>
+                    <div class="text-center p-4 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg">
+                        <i class="bi bi-robot text-4xl mb-3"></i>
+                        <h4 class="font-bold">AI-Powered Insights</h4>
+                        <p class="text-sm mt-2">Predictive Analytics</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 class="text-2xl font-bold mb-4 text-center text-green-700">🔧 Customization Options</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-bar-chart text-3xl text-blue-600 mb-2"></i>
+                        <h4 class="font-bold">Custom Reports</h4>
+                        <p class="text-sm">Report Builder</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-diagram-3 text-3xl text-green-600 mb-2"></i>
+                        <h4 class="font-bold">Workflow Customization</h4>
+                        <p class="text-sm">Business Processes</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-palette text-3xl text-purple-600 mb-2"></i>
+                        <h4 class="font-bold">UI/UX Adjustments</h4>
+                        <p class="text-sm">Brand Customization</p>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-lg">
+                        <i class="bi bi-plus-circle text-3xl text-orange-600 mb-2"></i>
+                        <h4 class="font-bold">Additional Modules</h4>
+                        <p class="text-sm">Feature Extensions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 22: ROI & Cost Benefits -->
+    <div class="slide bg-emerald-50 items-center justify-center p-8">
+        <div class="max-w-7xl animate-fade-in">
+            <h2 class="text-5xl font-bold text-center mb-12 text-emerald-800">💎 ROI & Cost Benefits</h2>
+
+            <div class="text-center mb-12">
+                <div class="bg-gradient-to-r from-emerald-500 to-green-600 text-white p-8 rounded-lg inline-block">
+                    <h3 class="text-4xl font-bold mb-4">📊 Expected ROI: 300-500%</h3>
+                    <p class="text-xl">ຜົນຕອບແທນການລົງທຶນໃນ 12-18 ເດືອນ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-red-700">💰 ຕົ້ນທຶນທີ່ປະຫຍັດໄດ້:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between">
+                            <span>ເຈ້ຍແລະເອກະສານ:</span>
+                            <strong>$2,000/ປີ</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>ເວລາ HR Staff:</span>
+                            <strong>$15,000/ປີ</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>ຂໍ້ຜິດພາດເງິນເດືອນ:</span>
+                            <strong>$5,000/ປີ</strong>
+                        </li>
+                        <li class="flex justify-between border-t pt-2">
+                            <span class="font-bold">ລວມປະຫຍັດ:</span>
+                            <strong class="text-green-600">$22,000/ປີ</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-700">⚡ ການເພີ່ມປະສິດທິພາບ:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between">
+                            <span>ຫຼຸດເວລາ HR:</span>
+                            <strong>20 ຊມ/ສັປດາ</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>ໄວຂຶ້ນການອະນຸມັດ:</span>
+                            <strong>70%</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>ເພີ່ມຄວາມພໍໃຈ:</span>
+                            <strong>85%</strong>
+                        </li>
+                        <li class="flex justify-between border-t pt-2">
+                            <span class="font-bold">ມູນຄ່າເພີ່ມ:</span>
+                            <strong class="text-blue-600">$18,000/ປີ</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">🎯 ຄ່າລົງທຶນ:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between">
+                            <span>License ປະຈຳປີ:</span>
+                            <strong>$8,000</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Setup & Training:</span>
+                            <strong>$3,000</strong>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Support ປະຈຳປີ:</span>
+                            <strong>$2,000</strong>
+                        </li>
+                        <li class="flex justify-between border-t pt-2">
+                            <span class="font-bold">ລວມປີທຳອິດ:</span>
+                            <strong class="text-purple-600">$13,000</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-6 text-center">📈 Break-even Analysis</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 bg-green-100 rounded-lg">
+                        <h4 class="text-3xl font-bold text-green-600 mb-2">14</h4>
+                        <p class="font-medium">ເດືອນ Break-even</p>
+                    </div>
+                    <div class="p-4 bg-blue-100 rounded-lg">
+                        <h4 class="text-3xl font-bold text-blue-600 mb-2">$27,000</h4>
+                        <p class="font-medium">ປະຫຍັດໃນ 3 ປີ</p>
+                    </div>
+                    <div class="p-4 bg-purple-100 rounded-lg">
+                        <h4 class="text-3xl font-bold text-purple-600 mb-2">300%</h4>
+                        <p class="font-medium">ROI ໃນ 3 ປີ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 23: Executive Summary -->
+    <div class="slide bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700 items-center justify-center">
+        <div class="text-center text-white animate-fade-in max-w-6xl">
+            <h2 class="text-6xl font-bold mb-8">🏆 Executive Summary</h2>
+            <h3 class="text-3xl mb-8">ສະຫຼຸບບໍລິຫານ</h3>
+
+            <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm mb-8">
+                <h4 class="text-2xl font-bold mb-6">🎯 ລະບົບ HRM Enterprise-grade Solution</h4>
+                <p class="text-lg mb-6">
+                    ອອກແບບມາສະເພາະສຳລັບການຈັດການຊັບພະຍາກອນມະນຸດແບບສະໄໝໃຫມ່
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-green-500 p-4 rounded-lg">
+                        <h5 class="text-2xl font-bold">60-80%</h5>
+                        <p>ຫຼຸດຄ່າໃຊ້ຈ່າຍ HR</p>
+                    </div>
+                    <div class="bg-blue-500 p-4 rounded-lg">
+                        <h5 class="text-2xl font-bold">300%</h5>
+                        <p>ເພີ່ມປະສິດທິພາບ</p>
+                    </div>
+                    <div class="bg-purple-500 p-4 rounded-lg">
+                        <h5 class="text-2xl font-bold">95%</h5>
+                        <p>ຫຼຸດຂໍ້ຜິດພາດ</p>
+                    </div>
+                    <div class="bg-orange-500 p-4 rounded-lg">
+                        <h5 class="text-2xl font-bold">90%</h5>
+                        <p>ປະຫຍັດເວລາ</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="text-left">
+                        <h5 class="text-xl font-bold mb-3">🏆 Competitive Advantages:</h5>
+                        <ul class="text-sm space-y-1">
+                            <li>• ລະບົບທຳອິດທີ່ຮອງຮັບພາສາລາວຢ່າງສົມບູນ</li>
+                            <li>• Multi-tier Security ລະດັບອົງກອນ</li>
+                            <li>• Scalable Architecture ສຳລັບການຂະຫຍາຍ</li>
+                            <li>• Modern Technology Stack ທີ່ທັນສະໄໝ</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-left">
+                        <h5 class="text-xl font-bold mb-3">💡 Strategic Value:</h5>
+                        <ul class="text-sm space-y-1">
+                            <li>• Digital Transformation ຂອງຝ່າຍ HR</li>
+                            <li>• Data-driven Decision Making</li>
+                            <li>• Employee Self-Service Portal</li>
+                            <li>• Compliance & Audit Ready</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-2xl font-bold">🎖️ ຄຸນນະພາບ Production-Ready</h4>
+        </div>
+    </div>
+
+    <!-- Slide 24: Thank You -->
+    <div class="slide bg-gradient-to-br from-green-500 via-blue-500 to-purple-600 items-center justify-center">
+        <div class="text-center text-white animate-fade-in max-w-4xl">
+            <h2 class="text-7xl font-bold mb-8">🙏 ຂອບໃຈ!</h2>
+            <h3 class="text-5xl font-bold mb-8">Thank You!</h3>
+
+            <div class="bg-white bg-opacity-20 p-8 rounded-xl backdrop-blur-sm mb-8">
+                <h4 class="text-3xl font-bold mb-6">ພ້ອມຍິນດີຕອບຄຳຖາມ</h4>
+                <p class="text-xl mb-6">Ready for Questions & Discussion</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg">
+                    <div>
+                        <h5 class="font-bold mb-3">📞 ຕິດຕໍ່ເພື່ອ Demo:</h5>
+                        <p>• Live System Demonstration</p>
+                        <p>• Technical Deep Dive</p>
+                        <p>• Custom Requirements</p>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-3">🤝 ຂັ້ນຕອນຕໍ່ໄປ:</h5>
+                        <p>• Proof of Concept</p>
+                        <p>• Pilot Implementation</p>
+                        <p>• Full System Deployment</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center items-center space-x-8 text-2xl">
+                <span>📧 hrm@company.com</span>
+                <span>📱 +856 20 XXXX XXXX</span>
+                <span>🌐 www.hrm-system.la</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 25: Contact Information -->
+    <div class="slide gradient-bg items-center justify-center">
+        <div class="text-center text-white animate-fade-in">
+            <h2 class="text-5xl font-bold mb-8">📞 ຂໍ້ມູນການຕິດຕໍ່</h2>
+
+            <div class="bg-white bg-opacity-20 p-8 rounded-lg backdrop-blur-sm max-w-4xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">🏢 ຂໍ້ມູນການຕິດຕໍ່:</h3>
+                        <div class="space-y-3 text-lg">
+                            <div class="flex items-center">
+                                <i class="bi bi-envelope mr-3"></i>
+                                <span>contact@hrm-system.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="bi bi-telephone mr-3"></i>
+                                <span>+856 20 XXXX XXXX</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="bi bi-globe mr-3"></i>
+                                <span>www.hrm-system.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="bi bi-geo-alt mr-3"></i>
+                                <span>Vientiane, Lao PDR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">💼 Development Team:</h3>
+                        <ul class="text-lg space-y-2">
+                            <li>• Senior Laravel Developer</li>
+                            <li>• UI/UX Designer</li>
+                            <li>• Database Administrator</li>
+                            <li>• System Administrator</li>
+                            <li>• Technical Support Team</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">🤝 ການຮ່ວມມື:</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-lg">
+                        <div>✅ Free Consultation</div>
+                        <div>✅ Demo Sessions</div>
+                        <div>✅ Proof of Concept</div>
+                        <div>✅ Pilot Projects</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="text-3xl font-bold mb-4">🙏 ຂອບໃຈທີ່ໃຫ້ຄວາມສົນໃຈ!</h3>
+                <p class="text-xl">Thank you for your attention!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('lo-LA');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            switch (e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    previousSlide();
+                    break;
+                case 'f':
+                case 'F':
+                    toggleFullscreen();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    }
+                    break;
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        document.addEventListener('touchstart', function (e) {
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', function (e) {
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > 50) { // Minimum swipe distance
+                if (diff > 0) {
+                    nextSlide(); // Swipe left = next slide
+                } else {
+                    previousSlide(); // Swipe right = previous slide
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
