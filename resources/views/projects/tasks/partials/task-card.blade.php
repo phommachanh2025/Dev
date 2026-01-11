@@ -84,10 +84,11 @@
 
     <!-- Quick Actions (show on hover) -->
     <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 flex gap-2">
-        <a href="{{ route('projects.show', $task->project_id) }}#task-{{ $task->id }}"
+        <button type="button"
+            @click.stop="$dispatch('open-task-detail', { taskId: {{ $task->id }}, title: '{{ addslashes($task->title) }}' })"
             class="flex-1 text-center text-xs bg-gray-100 hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 py-1 rounded transition-colors">
             {{ t('See details') }}
-        </a>
+        </button>
         @if ($task->status !== 'completed')
             <form action="{{ route('projects.tasks.complete', [$task->project_id, $task->id]) }}" method="POST"
                 class="flex-1">

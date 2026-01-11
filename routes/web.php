@@ -276,6 +276,7 @@ Route::middleware(['auth', 'web'])->group(function () {
         Route::prefix('/{project}/tasks')->name('tasks.')->group(function () {
             Route::get('/', [ProjectTaskController::class, 'index'])->name('index');
             Route::post('/', [ProjectTaskController::class, 'store'])->name('store');
+            Route::get('/{task}', [ProjectTaskController::class, 'show'])->name('show');
             Route::put('/{task}', [ProjectTaskController::class, 'update'])->name('update');
             Route::delete('/{task}', [ProjectTaskController::class, 'destroy'])->name('destroy');
             Route::post('/{task}/assign', [ProjectTaskController::class, 'assign'])->name('assign');

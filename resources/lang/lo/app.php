@@ -1339,4 +1339,8 @@ return [
     // Task Actions
     'See details' => 'ເບິ່ງລາຍລະອຽດ',
     'Complete' => 'ສຳເລັດ',
+    'Task Details' => 'ລາຍລະອຽດວຽກ',
+    'Subtasks' => 'ວຽກຍ່ອຍ',
+    'Loading' => 'ກຳລັງໂຫຼດ',
+    'Close' => 'ປິດ',
 ];

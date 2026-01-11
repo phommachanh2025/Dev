@@ -128,6 +128,29 @@ class ProjectTaskController extends Controller
     }
 
     /**
+     * Get task details with all relationships
+     */
+    public function show(Project $project, ProjectTask $task)
+    {
+        $task->load([
+            'assignedEmployee',
+            'subTasks.assignedEmployee',
+            'timeLogs.employee',
+            'creator',
+            'updater'
+        ]);
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'task' => $task,
+            ]);
+        }
+
+        return view('projects.tasks.show', compact('project', 'task'));
+    }
+
+    /**
      * Update task status (for Kanban drag & drop)
      */
     public function updateStatus(Request $request, Project $project, ProjectTask $task)
