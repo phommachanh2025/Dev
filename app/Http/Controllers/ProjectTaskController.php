@@ -126,4 +126,26 @@ class ProjectTaskController extends Controller
 
         return response()->json($tasks);
     }
+
+    /**
+     * Update task status (for Kanban drag & drop)
+     */
+    public function updateStatus(Request $request, Project $project, ProjectTask $task)
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:todo,in_progress,review,testing,completed,blocked',
+        ]);
+
+        $task->update(['status' => $validated['status']]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'ອັບເດດສະຖານະສຳເລັດ!',
+                'task' => $task,
+            ]);
+        }
+
+        return back()->with('success', 'ອັບເດດສະຖານະສຳເລັດ!');
+    }
 }

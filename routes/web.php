@@ -280,6 +280,7 @@ Route::middleware(['auth', 'web'])->group(function () {
             Route::delete('/{task}', [ProjectTaskController::class, 'destroy'])->name('destroy');
             Route::post('/{task}/assign', [ProjectTaskController::class, 'assign'])->name('assign');
             Route::post('/{task}/complete', [ProjectTaskController::class, 'complete'])->name('complete');
+            Route::post('/{task}/status', [ProjectTaskController::class, 'updateStatus'])->name('update-status');
             Route::get('/status/{status}', [ProjectTaskController::class, 'byStatus'])->name('by-status');
         });
 

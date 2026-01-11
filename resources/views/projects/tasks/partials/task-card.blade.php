@@ -1,12 +1,13 @@
-<div class="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-600">
+<div
+    class="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-600">
     <!-- Priority & Task Code -->
     <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-medium px-2 py-1 rounded
-            @if($task->priority === 'urgent') bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400
+        <span
+            class="text-xs font-medium px-2 py-1 rounded
+            @if ($task->priority === 'urgent') bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400
             @elseif($task->priority === 'high') bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400
             @elseif($task->priority === 'medium') bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400
-            @else bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400
-            @endif">
+            @else bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 @endif">
             {{ strtoupper($task->priority) }}
         </span>
         <span class="text-xs text-gray-500 dark:text-gray-400">{{ $task->task_code }}</span>
@@ -18,17 +19,24 @@
     </h4>
 
     <!-- Description (if exists) -->
-    @if($task->description)
+    @if ($task->description)
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
             {{ $task->description }}
         </p>
     @endif
 
     <!-- Assigned Employee -->
-    @if($task->assignedEmployee)
+    @if ($task->assignedEmployee)
         <div class="flex items-center gap-2 mb-3">
-            <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-medium">
-                {{ strtoupper(substr($task->assignedEmployee->first_name, 0, 1)) }}
+            <div
+                class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-medium shadow-sm">
+                {{-- ໃຊ້ mb_substr ເພື່ອຕັດຕົວອັກສອນທຳອິດຂອງພາສາລາວ ແລະ mb_strtoupper ເພື່ອເຮັດໃຫ້ເປັນໂຕພິມໃຫຍ່ (ຖ້າມີ Eng ປົນ) --}}
+                @php
+                    $firstName = $task->assignedEmployee->first_name;
+                    $initial = mb_strtoupper(mb_substr($firstName, 0, 1, 'UTF-8'), 'UTF-8');
+                @endphp
+
+                {{ $initial }}
             </div>
             <span class="text-sm text-gray-700 dark:text-gray-300">
                 {{ $task->assignedEmployee->first_name }} {{ $task->assignedEmployee->last_name }}
@@ -37,10 +45,10 @@
     @endif
 
     <!-- Progress Bar (if > 0) -->
-    @if($task->progress_percentage > 0)
+    @if ($task->progress_percentage > 0)
         <div class="mb-3">
             <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-1">
-                <span>{{ __('ຄວາມຄືບໜ້າ') }}</span>
+                <span>{{ __('Progress') }}</span>
                 <span>{{ $task->progress_percentage }}%</span>
             </div>
             <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
@@ -50,11 +58,13 @@
     @endif
 
     <!-- Footer: Due Date & Sub-tasks Count -->
-    <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-3 border-t border-gray-200 dark:border-gray-600">
-        @if($task->due_date)
+    <div
+        class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-3 border-t border-gray-200 dark:border-gray-600">
+        @if ($task->due_date)
             <div class="flex items-center gap-1">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span class="{{ $task->isOverdue ? 'text-red-600 dark:text-red-400 font-semibold' : '' }}">
                     {{ \Carbon\Carbon::parse($task->due_date)->format('M d') }}
@@ -64,10 +74,11 @@
             <div></div>
         @endif
 
-        @if($task->subTasks && $task->subTasks->count() > 0)
+        @if ($task->subTasks && $task->subTasks->count() > 0)
             <div class="flex items-center gap-1">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
                 <span>{{ $task->subTasks->where('status', 'completed')->count() }}/{{ $task->subTasks->count() }}</span>
             </div>
@@ -77,15 +88,16 @@
     <!-- Quick Actions (show on hover) -->
     <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600 flex gap-2">
         <a href="{{ route('projects.show', $task->project_id) }}#task-{{ $task->id }}"
-           class="flex-1 text-center text-xs bg-gray-100 hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 py-1 rounded transition-colors">
-            {{ __('ເບິ່ງລາຍລະອຽດ') }}
+            class="flex-1 text-center text-xs bg-gray-100 hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 py-1 rounded transition-colors">
+            {{ __('See details') }}
         </a>
-        @if($task->status !== 'completed')
-            <form action="{{ route('projects.tasks.complete', [$task->project_id, $task->id]) }}" method="POST" class="flex-1">
+        @if ($task->status !== 'completed')
+            <form action="{{ route('projects.tasks.complete', [$task->project_id, $task->id]) }}" method="POST"
+                class="flex-1">
                 @csrf
                 <button type="submit"
-                        class="w-full text-xs bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-700 dark:text-green-400 py-1 rounded transition-colors">
-                    {{ __('ສຳເລັດ') }}
+                    class="w-full text-xs bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-700 dark:text-green-400 py-1 rounded transition-colors">
+                    {{ __('Complete') }}
                 </button>
             </form>
         @endif
