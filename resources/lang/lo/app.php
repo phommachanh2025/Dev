@@ -1347,4 +1347,8 @@ return [
     'Be the first to comment' => 'ເປັນຄົນທຳອິດທີ່ໃຫ້ຄຳຄິດເຫັນ',
     'ago' => 'ກ່ອນ',
     'replies' => 'ການຕອບກັບ',
+
+    // Task Actions
+    'See details' => 'ເບິ່ງລາຍລະອຽດ',
+    'Complete' => 'ສຳເລັດ',
 ];

@@ -45,7 +45,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'todo')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="todo"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'todo')">
                             @foreach ($tasks->where('status', 'todo') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -65,7 +69,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'in_progress')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="in_progress"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'in_progress')">
                             @foreach ($tasks->where('status', 'in_progress') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -86,7 +94,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'review')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="review"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'review')">
                             @foreach ($tasks->where('status', 'review') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -107,7 +119,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'testing')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="testing"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'testing')">
                             @foreach ($tasks->where('status', 'testing') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -128,7 +144,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'completed')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="completed"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'completed')">
                             @foreach ($tasks->where('status', 'completed') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -148,7 +168,11 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'blocked')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]">
+                        <div class="space-y-3 min-h-[200px]"
+                            data-status="blocked"
+                            @dragover.prevent="handleDragOver($event)"
+                            @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
+                            @drop="handleDrop($event, 'blocked')">
                             @foreach ($tasks->where('status', 'blocked') as $task)
                                 @include('projects.tasks.partials.task-card', ['task' => $task])
                             @endforeach
@@ -306,7 +330,51 @@
     <script>
         function kanbanBoard() {
             return {
-                // Future: Add drag and drop functionality
+                draggedTaskId: null,
+
+                handleDragOver(event) {
+                    event.preventDefault();
+                    event.currentTarget.classList.add('bg-blue-50', 'dark:bg-blue-900/10');
+                },
+
+                handleDrop(event, newStatus) {
+                    event.preventDefault();
+                    event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10');
+
+                    const taskId = event.dataTransfer.getData('text/plain');
+                    if (!taskId) return;
+
+                    // Find the task card element
+                    const taskCard = document.querySelector(`[data-task-id="${taskId}"]`);
+                    const oldStatus = taskCard.dataset.taskStatus;
+
+                    // Don't update if status hasn't changed
+                    if (oldStatus === newStatus) return;
+
+                    // Send AJAX request to update task status
+                    fetch(`{{ route('projects.tasks.index', $project) }}/${taskId}/status`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ status: newStatus })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Reload page to update counts and positions
+                            window.location.reload();
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດສະຖານະ');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດສະຖານະ');
+                    });
+                }
             }
         }
     </script>
