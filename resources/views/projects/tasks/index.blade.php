@@ -327,8 +327,8 @@
         </div>
 
         <!-- Task Detail Modal -->
-        <div x-data="{ showTaskDetail: false, taskData: null, loading: false }"
-            @open-task-detail.window="showTaskDetail = true; taskData = $event.detail; loadTaskDetail($event.detail.taskId)"
+        <div x-data="taskDetailModal()"
+            @open-task-detail.window="openModal($event.detail)"
             x-show="showTaskDetail"
             x-cloak
             class="fixed inset-0 z-50 overflow-y-auto"
@@ -551,35 +551,48 @@
             }
         }
 
-        // Load task detail via AJAX
-        function loadTaskDetail(taskId) {
-            const modal = document.querySelector('[x-data*="showTaskDetail"]').__x.$data;
-            modal.loading = true;
+        // Task Detail Modal Component
+        function taskDetailModal() {
+            return {
+                showTaskDetail: false,
+                taskData: null,
+                loading: false,
 
-            fetch(`{{ route('projects.tasks.index', $project) }}/${taskId}`, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                openModal(detail) {
+                    this.showTaskDetail = true;
+                    this.taskData = detail;
+                    this.loadTaskDetail(detail.taskId);
+                },
+
+                loadTaskDetail(taskId) {
+                    this.loading = true;
+
+                    fetch(`{{ route('projects.tasks.index', $project) }}/${taskId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.taskData = data.task;
+                        } else {
+                            alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
+                            this.showTaskDetail = false;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
+                        this.showTaskDetail = false;
+                    })
+                    .finally(() => {
+                        this.loading = false;
+                    });
                 }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    modal.taskData = data.task;
-                } else {
-                    alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
-                    modal.showTaskDetail = false;
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
-                modal.showTaskDetail = false;
-            })
-            .finally(() => {
-                modal.loading = false;
-            });
+            }
         }
     </script>
 @endsection
