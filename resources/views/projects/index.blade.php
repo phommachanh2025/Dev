@@ -44,7 +44,8 @@
                             {{ number_format($projects->total()) }}</p>
                         <div class="absolute inset-x-0 bottom-0 bg-primary-50 dark:bg-dark-700 px-4 py-4 sm:px-6">
                             <div class="text-sm">
-                                <span class="font-medium text-primary-600 dark:text-primary-400">{{ t('All Projects') }}</span>
+                                <span
+                                    class="font-medium text-primary-600 dark:text-primary-400">{{ t('All Projects') }}</span>
                             </div>
                         </div>
                     </dd>
@@ -132,7 +133,7 @@
                         </label>
                         <input type="text" name="search" value="{{ request('search') }}"
                             placeholder="{{ t('Project name, code, client...') }}"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                     </div>
 
                     <!-- Status -->
@@ -141,7 +142,7 @@
                             {{ t('Status') }}
                         </label>
                         <select name="status"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value="">{{ t('All') }}</option>
                             @foreach ($statuses as $status)
                                 <option value="{{ $status }}" {{ request('status') == $status ? 'selected' : '' }}>
@@ -157,10 +158,11 @@
                             {{ t('Priority') }}
                         </label>
                         <select name="priority"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value="">{{ t('All') }}</option>
                             @foreach ($priorities as $priority)
-                                <option value="{{ $priority }}" {{ request('priority') == $priority ? 'selected' : '' }}>
+                                <option value="{{ $priority }}"
+                                    {{ request('priority') == $priority ? 'selected' : '' }}>
                                     {{ ucfirst($priority) }}
                                 </option>
                             @endforeach
@@ -173,7 +175,7 @@
                             {{ t('Department') }}
                         </label>
                         <select name="department_id"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value="">{{ t('All') }}</option>
                             @foreach ($departments as $dept)
                                 <option value="{{ $dept->id }}"

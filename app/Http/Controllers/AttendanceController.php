@@ -13,6 +13,8 @@ class AttendanceController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Attendance::class);
+
         $date = $request->get('date', now()->format('Y-m-d'));
         $departments = Department::all();
         
@@ -53,6 +55,8 @@ class AttendanceController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Attendance::class);
+
         $employees = Employee::active()->get();
         
         return view('attendance.create', compact('employees'));
@@ -60,6 +64,8 @@ class AttendanceController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Attendance::class);
+
         $validated = $request->validate([
             'employee_id' => 'required|exists:employees,id',
             'attendance_date' => 'required|date',
@@ -100,6 +106,8 @@ class AttendanceController extends Controller
 
     public function show(Attendance $attendance)
     {
+        $this->authorize('view', $attendance);
+
         $attendance->load('employee');
         
         return view('attendance.show', compact('attendance'));
@@ -107,6 +115,8 @@ class AttendanceController extends Controller
 
     public function edit(Attendance $attendance)
     {
+        $this->authorize('update', $attendance);
+
         $employees = Employee::active()->get();
         
         return view('attendance.edit', compact('attendance', 'employees'));
@@ -114,6 +124,8 @@ class AttendanceController extends Controller
 
     public function update(Request $request, Attendance $attendance)
     {
+        $this->authorize('update', $attendance);
+
         $validated = $request->validate([
             'employee_id' => 'required|exists:employees,id',
             'attendance_date' => 'required|date',
@@ -154,6 +166,8 @@ class AttendanceController extends Controller
 
     public function destroy(Attendance $attendance)
     {
+        $this->authorize('delete', $attendance);
+
         $attendance->delete();
 
         return redirect()->route('attendance.index')
@@ -227,6 +241,8 @@ class AttendanceController extends Controller
 
     public function export(Request $request)
     {
+        $this->authorize('viewAny', Attendance::class);
+
         $query = Attendance::with(['employee.department']);
 
         // Apply same filters as reports
@@ -313,6 +329,8 @@ class AttendanceController extends Controller
 
     public function dashboard(Request $request)
     {
+        $this->authorize('manage', Attendance::class);
+
         try {
             // Calculate date range for current month
             $startOfMonth = now()->startOfMonth();

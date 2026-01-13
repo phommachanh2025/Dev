@@ -17,6 +17,7 @@ use App\Http\Controllers\{
     HealthCheckController,
     SettingsController,
     AuthController,
+    TwoFactorAuthController,
     ResignationController,
     ExitInterviewController,
     FinalSettlementController,
@@ -40,7 +41,17 @@ use App\Http\Controllers\{
     ProjectExpenseController,
     ProjectDocumentController,
     ProjectMilestoneController,
-    ProjectCommentController
+    ProjectCommentController,
+    VendorController,
+    PurchaseRequisitionController,
+    PurchaseOrderController,
+    QuotationController,
+    WarehouseController,
+    WarehouseLocationController,
+    InventoryController,
+    StockMovementController,
+    StockAdjustmentController,
+    WarehouseReportController
 };
 
 // Health Check (Public - for monitoring tools)
@@ -55,8 +66,22 @@ Route::get('/', function () {
 })->name('home');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:'.config('app.max_login_attempts', 5).',1');
+    ->middleware('throttle:' . config('app.max_login_attempts', 5) . ',1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Two-Factor Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/two-factor-challenge', [TwoFactorAuthController::class, 'challenge'])->name('two-factor.challenge');
+    Route::post('/two-factor-challenge', [TwoFactorAuthController::class, 'verify'])->name('two-factor.verify');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/two-factor/setup', [TwoFactorAuthController::class, 'show'])->name('two-factor.setup');
+    Route::post('/two-factor/enable', [TwoFactorAuthController::class, 'enable'])->name('two-factor.enable');
+    Route::get('/two-factor/recovery-codes', [TwoFactorAuthController::class, 'showRecoveryCodes'])->name('two-factor.recovery-codes');
+    Route::post('/two-factor/recovery-codes', [TwoFactorAuthController::class, 'regenerateRecoveryCodes'])->name('two-factor.regenerate-codes');
+    Route::post('/two-factor/disable', [TwoFactorAuthController::class, 'disable'])->name('two-factor.disable');
+});
 
 
 
@@ -339,11 +364,11 @@ Route::middleware(['auth', 'web'])->group(function () {
     Route::post('/leave-requests/{leaveRequest}/approve', [LeaveRequestController::class, 'approve'])->name('leave-requests.approve');
     Route::post('/leave-requests/{leaveRequest}/reject', [LeaveRequestController::class, 'reject'])->name('leave-requests.reject');
 
-    // Phase 3: Compliance
-    Route::get('/compliance', [ComplianceController::class, 'index'])->name('compliance.index');
-    Route::get('/compliance/checklists', [ComplianceController::class, 'checklists'])->name('compliance.checklists');
-    Route::post('/compliance/checklists/{checklist}/update', [ComplianceController::class, 'updateChecklist'])->name('compliance.checklists.update');
-    Route::get('/compliance/audit-logs', [ComplianceController::class, 'auditLogs'])->name('compliance.audit-logs');
+    // Phase 3: Compliance (Temporarily commented out - ComplianceController not yet created)
+    // Route::get('/compliance', [ComplianceController::class, 'index'])->name('compliance.index');
+    // Route::get('/compliance/checklists', [ComplianceController::class, 'checklists'])->name('compliance.checklists');
+    // Route::post('/compliance/checklists/{checklist}/update', [ComplianceController::class, 'updateChecklist'])->name('compliance.checklists.update');
+    // Route::get('/compliance/audit-logs', [ComplianceController::class, 'auditLogs'])->name('compliance.audit-logs');
 
     // Profile
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
@@ -354,6 +379,132 @@ Route::middleware(['auth', 'web'])->group(function () {
     Route::resource('asset-categories', AssetCategoryController::class);
     Route::resource('asset-locations', AssetLocationController::class);
     Route::resource('suppliers', SupplierController::class);
+
+    // Phase 6: Procurement System
+    // Vendor Management
+    Route::prefix('procurement/vendors')->name('procurement.vendors.')->group(function () {
+        Route::get('/', [VendorController::class, 'index'])->name('index');
+        Route::get('/create', [VendorController::class, 'create'])->name('create');
+        Route::post('/', [VendorController::class, 'store'])->name('store');
+        Route::get('/{vendor}', [VendorController::class, 'show'])->name('show');
+        Route::get('/{vendor}/edit', [VendorController::class, 'edit'])->name('edit');
+        Route::put('/{vendor}', [VendorController::class, 'update'])->name('update');
+        Route::delete('/{vendor}', [VendorController::class, 'destroy'])->name('destroy');
+        Route::post('/{vendor}/verify', [VendorController::class, 'verify'])->name('verify');
+        Route::post('/{vendor}/toggle-active', [VendorController::class, 'toggleActive'])->name('toggle-active');
+    });
+
+    // Purchase Requisitions
+    Route::prefix('procurement/requisitions')->name('procurement.requisitions.')->group(function () {
+        Route::get('/', [PurchaseRequisitionController::class, 'index'])->name('index');
+        Route::get('/create', [PurchaseRequisitionController::class, 'create'])->name('create');
+        Route::post('/', [PurchaseRequisitionController::class, 'store'])->name('store');
+        Route::get('/{requisition}', [PurchaseRequisitionController::class, 'show'])->name('show');
+        Route::get('/{requisition}/edit', [PurchaseRequisitionController::class, 'edit'])->name('edit');
+        Route::put('/{requisition}', [PurchaseRequisitionController::class, 'update'])->name('update');
+        Route::delete('/{requisition}', [PurchaseRequisitionController::class, 'destroy'])->name('destroy');
+        Route::post('/{requisition}/submit', [PurchaseRequisitionController::class, 'submit'])->name('submit');
+        Route::post('/{requisition}/approve', [PurchaseRequisitionController::class, 'approve'])->name('approve');
+        Route::post('/{requisition}/reject', [PurchaseRequisitionController::class, 'reject'])->name('reject');
+        Route::post('/{requisition}/cancel', [PurchaseRequisitionController::class, 'cancel'])->name('cancel');
+    });
+
+    // Purchase Orders
+    Route::prefix('procurement/purchase-orders')->name('procurement.purchase-orders.')->group(function () {
+        Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
+        Route::get('/{purchaseOrder}', [PurchaseOrderController::class, 'show'])->name('show');
+        Route::post('/{purchaseOrder}/send', [PurchaseOrderController::class, 'send'])->name('send');
+        Route::post('/{purchaseOrder}/confirm', [PurchaseOrderController::class, 'confirm'])->name('confirm');
+        Route::post('/{purchaseOrder}/receive', [PurchaseOrderController::class, 'receive'])->name('receive');
+        Route::post('/{purchaseOrder}/complete', [PurchaseOrderController::class, 'complete'])->name('complete');
+        Route::post('/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->name('cancel');
+    });
+
+    // Warehouse Management System
+    // Warehouses
+    Route::prefix('warehouses')->name('warehouses.')->group(function () {
+        Route::get('/', [WarehouseController::class, 'index'])->name('index');
+        Route::get('/create', [WarehouseController::class, 'create'])->name('create');
+        Route::post('/', [WarehouseController::class, 'store'])->name('store');
+        Route::get('/{warehouse}', [WarehouseController::class, 'show'])->name('show');
+        Route::get('/{warehouse}/edit', [WarehouseController::class, 'edit'])->name('edit');
+        Route::put('/{warehouse}', [WarehouseController::class, 'update'])->name('update');
+        Route::delete('/{warehouse}', [WarehouseController::class, 'destroy'])->name('destroy');
+
+        // Warehouse Locations
+        Route::get('/{warehouse}/locations', [WarehouseLocationController::class, 'index'])->name('locations.index');
+        Route::get('/{warehouse}/locations/create', [WarehouseLocationController::class, 'create'])->name('locations.create');
+        Route::post('/{warehouse}/locations', [WarehouseLocationController::class, 'store'])->name('locations.store');
+    });
+
+    // Warehouse Locations (standalone)
+    Route::prefix('warehouse-locations')->name('warehouse-locations.')->group(function () {
+        Route::get('/{location}', [WarehouseLocationController::class, 'show'])->name('show');
+        Route::get('/{location}/edit', [WarehouseLocationController::class, 'edit'])->name('edit');
+        Route::put('/{location}', [WarehouseLocationController::class, 'update'])->name('update');
+        Route::delete('/{location}', [WarehouseLocationController::class, 'destroy'])->name('destroy');
+    });
+
+    // Inventory Management
+    Route::prefix('inventory')->name('inventory.')->group(function () {
+        Route::get('/', [InventoryController::class, 'index'])->name('index');
+        Route::get('/create', [InventoryController::class, 'create'])->name('create');
+        Route::post('/', [InventoryController::class, 'store'])->name('store');
+        Route::get('/{inventory}', [InventoryController::class, 'show'])->name('show');
+        Route::get('/{inventory}/edit', [InventoryController::class, 'edit'])->name('edit');
+        Route::put('/{inventory}', [InventoryController::class, 'update'])->name('update');
+        Route::delete('/{inventory}', [InventoryController::class, 'destroy'])->name('destroy');
+        Route::get('/low-stock', [InventoryController::class, 'lowStock'])->name('low-stock');
+        Route::get('/expiring', [InventoryController::class, 'expiring'])->name('expiring');
+        Route::get('/by-warehouse/{warehouse}', [InventoryController::class, 'byWarehouse'])->name('by-warehouse');
+    });
+
+    // Stock Movements
+    Route::prefix('stock-movements')->name('stock-movements.')->group(function () {
+        Route::get('/', [StockMovementController::class, 'index'])->name('index');
+        Route::get('/create', [StockMovementController::class, 'create'])->name('create');
+        Route::post('/', [StockMovementController::class, 'store'])->name('store');
+        Route::get('/{movement}', [StockMovementController::class, 'show'])->name('show');
+        Route::get('/{movement}/edit', [StockMovementController::class, 'edit'])->name('edit');
+        Route::put('/{movement}', [StockMovementController::class, 'update'])->name('update');
+        Route::delete('/{movement}', [StockMovementController::class, 'destroy'])->name('destroy');
+        Route::post('/{movement}/approve', [StockMovementController::class, 'approve'])->name('approve');
+        Route::post('/{movement}/complete', [StockMovementController::class, 'complete'])->name('complete');
+        Route::post('/{movement}/cancel', [StockMovementController::class, 'cancel'])->name('cancel');
+    });
+
+    // Stock Adjustments
+    Route::prefix('stock-adjustments')->name('stock-adjustments.')->group(function () {
+        Route::get('/', [StockAdjustmentController::class, 'index'])->name('index');
+        Route::get('/create', [StockAdjustmentController::class, 'create'])->name('create');
+        Route::post('/', [StockAdjustmentController::class, 'store'])->name('store');
+        Route::get('/{adjustment}', [StockAdjustmentController::class, 'show'])->name('show');
+        Route::get('/{adjustment}/edit', [StockAdjustmentController::class, 'edit'])->name('edit');
+        Route::put('/{adjustment}', [StockAdjustmentController::class, 'update'])->name('update');
+        Route::delete('/{adjustment}', [StockAdjustmentController::class, 'destroy'])->name('destroy');
+        Route::post('/{adjustment}/submit', [StockAdjustmentController::class, 'submit'])->name('submit');
+        Route::post('/{adjustment}/approve', [StockAdjustmentController::class, 'approve'])->name('approve');
+        Route::post('/{adjustment}/reject', [StockAdjustmentController::class, 'reject'])->name('reject');
+    });
+
+    // Warehouse Reports
+    Route::prefix('warehouse-reports')->name('warehouse-reports.')->group(function () {
+        Route::get('/stock-summary', [WarehouseReportController::class, 'stockSummary'])->name('stock-summary');
+        Route::get('/stock-valuation', [WarehouseReportController::class, 'stockValuation'])->name('stock-valuation');
+        Route::get('/stock-movements', [WarehouseReportController::class, 'movements'])->name('movements');
+        Route::get('/low-stock', [WarehouseReportController::class, 'lowStock'])->name('low-stock');
+        Route::get('/expiring-products', [WarehouseReportController::class, 'expiringProducts'])->name('expiring-products');
+        Route::get('/warehouse-capacity', [WarehouseReportController::class, 'warehouseCapacity'])->name('warehouse-capacity');
+    });
+
+    // Quotations
+    Route::prefix('procurement/quotations')->name('procurement.quotations.')->group(function () {
+        Route::get('/', [QuotationController::class, 'index'])->name('index');
+        Route::get('/compare', [QuotationController::class, 'compare'])->name('compare');
+        Route::get('/{quotation}', [QuotationController::class, 'show'])->name('show');
+        Route::post('/{quotation}/select', [QuotationController::class, 'select'])->name('select');
+        Route::post('/{quotation}/reject', [QuotationController::class, 'reject'])->name('reject');
+    });
 });
 
 // Debug route for testing translations

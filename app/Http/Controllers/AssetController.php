@@ -14,6 +14,8 @@ class AssetController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Asset::class);
+
         $query = Asset::with(['category', 'location', 'supplier']);
 
         if ($request->filled('search')) {
@@ -51,6 +53,8 @@ class AssetController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Asset::class);
+
         $categories = AssetCategory::active()->get();
         $locations = AssetLocation::active()->get();
         $suppliers = Supplier::active()->get();
@@ -61,6 +65,8 @@ class AssetController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Asset::class);
+
         $validated = $request->validate([
             'asset_number' => 'required|string|max:255|unique:assets',
             'category_id' => 'required|exists:asset_categories,id',
@@ -98,12 +104,16 @@ class AssetController extends Controller
 
     public function show(Asset $asset)
     {
+        $this->authorize('view', $asset);
+
         $asset->load(['category', 'location', 'supplier', 'creator']);
         return view('assets.show', compact('asset'));
     }
 
     public function edit(Asset $asset)
     {
+        $this->authorize('update', $asset);
+
         $categories = AssetCategory::active()->get();
         $locations = AssetLocation::active()->get();
         $suppliers = Supplier::active()->get();
@@ -113,6 +123,8 @@ class AssetController extends Controller
 
     public function update(Request $request, Asset $asset)
     {
+        $this->authorize('update', $asset);
+
         $validated = $request->validate([
             'asset_number' => 'required|string|max:255|unique:assets,asset_number,' . $asset->id,
             'category_id' => 'required|exists:asset_categories,id',
@@ -149,6 +161,8 @@ class AssetController extends Controller
 
     public function destroy(Asset $asset)
     {
+        $this->authorize('delete', $asset);
+
         if ($asset->photo) {
             Storage::disk('public')->delete($asset->photo);
         }

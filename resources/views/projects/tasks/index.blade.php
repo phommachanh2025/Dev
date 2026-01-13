@@ -45,9 +45,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'todo')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="todo"
-                            @dragover.prevent="handleDragOver($event)"
+                        <div class="space-y-3 min-h-[200px]" data-status="todo" @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'todo')">
                             @foreach ($tasks->where('status', 'todo') as $task)
@@ -69,8 +67,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'in_progress')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="in_progress"
+                        <div class="space-y-3 min-h-[200px]" data-status="in_progress"
                             @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'in_progress')">
@@ -94,9 +91,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'review')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="review"
-                            @dragover.prevent="handleDragOver($event)"
+                        <div class="space-y-3 min-h-[200px]" data-status="review" @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'review')">
                             @foreach ($tasks->where('status', 'review') as $task)
@@ -119,8 +114,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'testing')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="testing"
+                        <div class="space-y-3 min-h-[200px]" data-status="testing"
                             @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'testing')">
@@ -144,8 +138,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'completed')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="completed"
+                        <div class="space-y-3 min-h-[200px]" data-status="completed"
                             @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'completed')">
@@ -168,8 +161,7 @@
                                     class="text-sm text-gray-500 dark:text-gray-400">({{ $tasks->where('status', 'blocked')->count() }})</span>
                             </h3>
                         </div>
-                        <div class="space-y-3 min-h-[200px]"
-                            data-status="blocked"
+                        <div class="space-y-3 min-h-[200px]" data-status="blocked"
                             @dragover.prevent="handleDragOver($event)"
                             @dragleave="$event.currentTarget.classList.remove('bg-blue-50', 'dark:bg-blue-900/10')"
                             @drop="handleDrop($event, 'blocked')">
@@ -233,12 +225,14 @@
                                     </label>
                                     <select name="status" required
                                         class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
-                                        <option value="todo">To Do</option>
-                                        <option value="in_progress">In Progress</option>
-                                        <option value="review">Review</option>
-                                        <option value="testing">Testing</option>
-                                        <option value="completed">Completed</option>
-                                        <option value="blocked">Blocked</option>
+
+                                        {{-- ໃຊ້ t() ເພື່ອດຶງຄ່າຈາກ Language File --}}
+                                        <option value="todo">{{ t('To Do') }}</option>
+                                        <option value="in_progress">{{ t('In Progress') }}</option>
+                                        <option value="review">{{ t('Review') }}</option>
+                                        <option value="testing">{{ t('Testing') }}</option>
+                                        <option value="completed">{{ t('Completed') }}</option>
+                                        <option value="blocked">{{ t('Blocked') }}</option>
                                     </select>
                                 </div>
 
@@ -249,10 +243,11 @@
                                     </label>
                                     <select name="priority" required
                                         class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
-                                        <option value="low">Low</option>
-                                        <option value="medium" selected>Medium</option>
-                                        <option value="high">High</option>
-                                        <option value="urgent">Urgent</option>
+
+                                        <option value="low">{{ t('Low') }}</option>
+                                        <option value="medium" selected>{{ t('Medium') }}</option>
+                                        <option value="high">{{ t('High') }}</option>
+                                        <option value="urgent">{{ t('Urgent') }}</option>
                                     </select>
                                 </div>
 
@@ -327,16 +322,13 @@
         </div>
 
         <!-- Task Detail Modal -->
-        <div x-data="taskDetailModal()"
-            @open-task-detail.window="openModal($event.detail)"
-            x-show="showTaskDetail"
-            x-cloak
-            class="fixed inset-0 z-50 overflow-y-auto"
-            style="display: none;">
+        <div x-data="taskDetailModal()" @open-task-detail.window="openModal($event.detail)" x-show="showTaskDetail" x-cloak
+            class="fixed inset-0 z-50 overflow-y-auto" style="display: none;">
             <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20">
                 <div @click="showTaskDetail = false" class="fixed inset-0 bg-black opacity-50"></div>
 
-                <div class="relative bg-white dark:bg-dark-800 rounded-xl shadow-2xl max-w-4xl w-full border border-slate-200 dark:border-dark-700">
+                <div
+                    class="relative bg-white dark:bg-dark-800 rounded-xl shadow-2xl max-w-4xl w-full border border-slate-200 dark:border-dark-700">
                     <!-- Modal Header -->
                     <div class="px-6 py-4 border-b border-slate-200 dark:border-dark-700">
                         <div class="flex items-center justify-between">
@@ -344,7 +336,8 @@
                                 <i class="bi bi-card-checklist mr-2 text-primary-600 dark:text-primary-400"></i>
                                 <span x-text="taskData?.title || '{{ t('Task Details') }}'"></span>
                             </h3>
-                            <button @click="showTaskDetail = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                            <button @click="showTaskDetail = false"
+                                class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                                 <i class="bi bi-x-lg w-5 h-5"></i>
                             </button>
                         </div>
@@ -394,7 +387,8 @@
                                             {{ t('Assigned To') }}
                                         </label>
                                         <div class="flex items-center gap-2">
-                                            <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-medium">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-sm font-medium">
                                                 <span x-text="taskData.assigned_employee?.first_name?.charAt(0)"></span>
                                             </div>
                                             <span class="text-gray-700 dark:text-gray-300"
@@ -423,7 +417,8 @@
                                     <label class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
                                         {{ t('Description') }}
                                     </label>
-                                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap" x-text="taskData.description"></p>
+                                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap"
+                                        x-text="taskData.description"></p>
                                 </div>
 
                                 <!-- Dates -->
@@ -443,7 +438,8 @@
                                             {{ t('Due date') }}
                                         </label>
                                         <div class="flex items-center gap-2"
-                                            :class="taskData.is_overdue ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-gray-700 dark:text-gray-300'">
+                                            :class="taskData.is_overdue ? 'text-red-600 dark:text-red-400 font-semibold' :
+                                                'text-gray-700 dark:text-gray-300'">
                                             <i class="bi bi-calendar3"></i>
                                             <span x-text="taskData.due_date"></span>
                                         </div>
@@ -454,13 +450,21 @@
                                 <div x-show="taskData.sub_tasks && taskData.sub_tasks.length > 0">
                                     <label class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
                                         {{ t('Subtasks') }}
-                                        <span class="text-xs" x-text="`(${taskData.sub_tasks?.filter(st => st.status === 'completed').length || 0}/${taskData.sub_tasks?.length || 0})`"></span>
+                                        <span class="text-xs"
+                                            x-text="`(${taskData.sub_tasks?.filter(st => st.status === 'completed').length || 0}/${taskData.sub_tasks?.length || 0})`"></span>
                                     </label>
                                     <div class="space-y-2">
                                         <template x-for="subtask in taskData.sub_tasks" :key="subtask.id">
-                                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                                                <i class="bi" :class="subtask.status === 'completed' ? 'bi-check-circle-fill text-green-600' : 'bi-circle text-gray-400'"></i>
-                                                <span class="flex-1" :class="subtask.status === 'completed' ? 'line-through text-gray-500' : 'text-gray-700 dark:text-gray-300'" x-text="subtask.title"></span>
+                                            <div
+                                                class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                                <i class="bi"
+                                                    :class="subtask.status === 'completed' ?
+                                                        'bi-check-circle-fill text-green-600' :
+                                                        'bi-circle text-gray-400'"></i>
+                                                <span class="flex-1"
+                                                    :class="subtask.status === 'completed' ? 'line-through text-gray-500' :
+                                                        'text-gray-700 dark:text-gray-300'"
+                                                    x-text="subtask.title"></span>
                                             </div>
                                         </template>
                                     </div>
@@ -471,7 +475,8 @@
                                     <label class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
                                         {{ t('Notes') }}
                                     </label>
-                                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap bg-gray-50 dark:bg-gray-700 p-3 rounded-lg" x-text="taskData.notes"></p>
+                                    <p class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap bg-gray-50 dark:bg-gray-700 p-3 rounded-lg"
+                                        x-text="taskData.notes"></p>
                                 </div>
                             </div>
                         </template>
@@ -479,12 +484,15 @@
 
                     <!-- Loading State -->
                     <div x-show="loading" class="p-12 text-center">
-                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-200 border-t-primary-600"></div>
+                        <div
+                            class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-200 border-t-primary-600">
+                        </div>
                         <p class="mt-4 text-gray-600 dark:text-gray-400">{{ t('Loading') }}...</p>
                     </div>
 
                     <!-- Modal Footer -->
-                    <div class="px-6 py-4 border-t border-slate-200 dark:border-dark-700 flex justify-end gap-3" x-show="!loading">
+                    <div class="px-6 py-4 border-t border-slate-200 dark:border-dark-700 flex justify-end gap-3"
+                        x-show="!loading">
                         <button @click="showTaskDetail = false"
                             class="px-4 py-2 border border-gray-300 dark:border-dark-600 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-dark-700">
                             {{ t('Close') }}
@@ -526,27 +534,29 @@
 
                     // Send AJAX request to update task status
                     fetch(`{{ route('projects.tasks.index', $project) }}/${taskId}/status`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({ status: newStatus })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Reload page to update counts and positions
-                            window.location.reload();
-                        } else {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                status: newStatus
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Reload page to update counts and positions
+                                window.location.reload();
+                            } else {
+                                alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດສະຖານະ');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
                             alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດສະຖານະ');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('ເກີດຂໍ້ຜິດພາດໃນການອັບເດດສະຖານະ');
-                    });
+                        });
                 }
             }
         }
@@ -568,29 +578,29 @@
                     this.loading = true;
 
                     fetch(`{{ route('projects.tasks.index', $project) }}/${taskId}`, {
-                        method: 'GET',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                        }
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            this.taskData = data.task;
-                        } else {
+                            method: 'GET',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                this.taskData = data.task;
+                            } else {
+                                alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
+                                this.showTaskDetail = false;
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
                             alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
                             this.showTaskDetail = false;
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນ');
-                        this.showTaskDetail = false;
-                    })
-                    .finally(() => {
-                        this.loading = false;
-                    });
+                        })
+                        .finally(() => {
+                            this.loading = false;
+                        });
                 }
             }
         }

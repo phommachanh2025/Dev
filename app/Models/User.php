@@ -51,6 +51,9 @@ class User extends Authenticatable
         'failed_login_attempts' => 'integer',
         'locked_until' => 'datetime',
         'two_factor_enabled' => 'boolean',
+        // Encrypted sensitive data - Already handled in TwoFactorAuthController
+        // 'two_factor_secret' is manually encrypted/decrypted in the controller
+        // 'two_factor_recovery_codes' is manually encrypted/decrypted in the controller
     ];
 
     public function getFullNameAttribute(): string

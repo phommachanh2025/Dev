@@ -47,7 +47,8 @@
                             <?php echo e(number_format($projects->total())); ?></p>
                         <div class="absolute inset-x-0 bottom-0 bg-primary-50 dark:bg-dark-700 px-4 py-4 sm:px-6">
                             <div class="text-sm">
-                                <span class="font-medium text-primary-600 dark:text-primary-400"><?php echo e(t('All Projects')); ?></span>
+                                <span
+                                    class="font-medium text-primary-600 dark:text-primary-400"><?php echo e(t('All Projects')); ?></span>
                             </div>
                         </div>
                     </dd>
@@ -137,7 +138,7 @@
                         </label>
                         <input type="text" name="search" value="<?php echo e(request('search')); ?>"
                             placeholder="<?php echo e(t('Project name, code, client...')); ?>"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                     </div>
 
                     <!-- Status -->
@@ -147,7 +148,7 @@
 
                         </label>
                         <select name="status"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value=""><?php echo e(t('All')); ?></option>
                             <?php $__currentLoopData = $statuses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $status): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                 <option value="<?php echo e($status); ?>" <?php echo e(request('status') == $status ? 'selected' : ''); ?>>
@@ -165,10 +166,11 @@
 
                         </label>
                         <select name="priority"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value=""><?php echo e(t('All')); ?></option>
                             <?php $__currentLoopData = $priorities; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $priority): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                <option value="<?php echo e($priority); ?>" <?php echo e(request('priority') == $priority ? 'selected' : ''); ?>>
+                                <option value="<?php echo e($priority); ?>"
+                                    <?php echo e(request('priority') == $priority ? 'selected' : ''); ?>>
                                     <?php echo e(ucfirst($priority)); ?>
 
                                 </option>
@@ -183,7 +185,7 @@
 
                         </label>
                         <select name="department_id"
-                            class="w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-dark-600 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-dark-800 dark:text-gray-100">
                             <option value=""><?php echo e(t('All')); ?></option>
                             <?php $__currentLoopData = $departments; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $dept): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                 <option value="<?php echo e($dept->id); ?>"

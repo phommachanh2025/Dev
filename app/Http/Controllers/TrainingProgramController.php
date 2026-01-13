@@ -9,17 +9,23 @@ class TrainingProgramController extends Controller
 {
     public function index()
     {
+        $this->authorize('viewAny', TrainingProgram::class);
+
         $programs = TrainingProgram::paginate(15);
         return view('training-programs.index', compact('programs'));
     }
 
     public function create()
     {
+        $this->authorize('create', TrainingProgram::class);
+
         return view('training-programs.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorize('create', TrainingProgram::class);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -37,16 +43,22 @@ class TrainingProgramController extends Controller
 
     public function show(TrainingProgram $trainingProgram)
     {
+        $this->authorize('view', $trainingProgram);
+
         return view('training-programs.show', compact('trainingProgram'));
     }
 
     public function edit(TrainingProgram $trainingProgram)
     {
+        $this->authorize('update', $trainingProgram);
+
         return view('training-programs.edit', compact('trainingProgram'));
     }
 
     public function update(Request $request, TrainingProgram $trainingProgram)
     {
+        $this->authorize('update', $trainingProgram);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -64,18 +76,24 @@ class TrainingProgramController extends Controller
 
     public function destroy(TrainingProgram $trainingProgram)
     {
+        $this->authorize('delete', $trainingProgram);
+
         $trainingProgram->delete();
         return redirect()->route('training-programs.index')->with('success', 'Training program deleted successfully');
     }
 
     public function enroll(Request $request, TrainingProgram $trainingProgram)
     {
+        $this->authorize('enroll', $trainingProgram);
+
         // Employee enrollment in training
         return redirect()->route('training-programs.show', $trainingProgram)->with('success', 'Enrolled successfully');
     }
 
     public function unenroll(Request $request, TrainingProgram $trainingProgram)
     {
+        $this->authorize('enroll', $trainingProgram);
+
         // Employee unenrollment from training
         return redirect()->route('training-programs.show', $trainingProgram)->with('success', 'Unenrolled successfully');
     }

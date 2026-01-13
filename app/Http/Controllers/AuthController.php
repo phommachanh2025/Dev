@@ -53,24 +53,52 @@ class AuthController extends Controller
             return back()->withErrors(['email' => 'Account is deactivated.']);
         }
 
-        // ລອງ authenticate
-        if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
-            $request->session()->regenerate();
-            
-            // Debug logging
-            \Log::info('User logged in successfully', [
-                'user_id' => $user->id,
-                'email' => $user->email,
-                'session_id' => session()->getId(),
-                'ip' => $request->ip()
-            ]);
-            
-            return redirect()->intended('/dashboard');
+        // Check if account is locked
+        if ($user->locked_until && $user->locked_until > now()) {
+            $minutes = now()->diffInMinutes($user->locked_until);
+            return back()->withErrors(['email' => t('Account is locked. Try again in :minutes minutes', ['minutes' => $minutes])]);
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials are incorrect.',
+        // Verify password
+        if (!Hash::check($request->password, $user->password)) {
+            // Increment failed login attempts
+            $user->increment('failed_login_attempts');
+
+            if ($user->failed_login_attempts >= 5) {
+                $user->update(['locked_until' => now()->addMinutes(15)]);
+                return back()->withErrors(['email' => t('Too many failed attempts. Account locked for 15 minutes')]);
+            }
+
+            return back()->withErrors(['email' => 'The provided credentials are incorrect.']);
+        }
+
+        // Reset failed attempts on successful password verification
+        $user->update(['failed_login_attempts' => 0, 'locked_until' => null]);
+
+        // Check if 2FA is enabled
+        if ($user->two_factor_enabled) {
+            // Store user ID in session for 2FA challenge
+            session([
+                '2fa_user_id' => $user->id,
+                '2fa_remember' => $request->boolean('remember')
+            ]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
+        // Login without 2FA
+        Auth::login($user, $request->boolean('remember'));
+        $request->session()->regenerate();
+
+        // Debug logging
+        \Log::info('User logged in successfully', [
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'session_id' => session()->getId(),
+            'ip' => $request->ip()
         ]);
+
+        return redirect()->intended('/dashboard');
     }
 
     public function logout(Request $request)

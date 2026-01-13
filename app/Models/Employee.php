@@ -61,6 +61,12 @@ class Employee extends Model
         'date_of_birth' => 'date',
         'termination_date' => 'date',
         'salary_amount' => 'decimal:2',
+        // Encrypted sensitive data
+        'national_id' => 'encrypted',
+        'passport_number' => 'encrypted',
+        'bank_account_number' => 'encrypted',
+        'tax_id' => 'encrypted',
+        'social_security_number' => 'encrypted',
     ];
 
     public function getFullNameAttribute(): string

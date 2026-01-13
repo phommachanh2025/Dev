@@ -64,7 +64,7 @@
             <!-- Progress Bar -->
             <div class="mt-4">
                 <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    <span class="font-medium">{{ __('ຄວາມຄືບໜ້າໂຄງການ') }}</span>
+                    <span class="font-medium">{{ t('Project progress') }}</span>
                     <span class="font-semibold">{{ $project->progress_percentage }}%</span>
                 </div>
                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
@@ -84,7 +84,7 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ __('ວຽກງານ') }}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ t('Work') }}</p>
                         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                             {{ $stats['completed_tasks'] }}/{{ $stats['total_tasks'] }}
                         </p>
@@ -107,9 +107,9 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ __('ທີມງານ') }}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ t('Team') }}</p>
                         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ $stats['team_size'] }}</p>
-                        <p class="text-xs text-gray-500 mt-1">{{ __('ສະມາຊິກ') }}</p>
+                        <p class="text-xs text-gray-500 mt-1">{{ t('members') }}</p>
                     </div>
                     <div class="bg-green-100 dark:bg-green-900 p-3 rounded-full">
                         <svg class="w-6 h-6 text-green-600 dark:text-green-300" fill="none" stroke="currentColor"
@@ -125,10 +125,10 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ __('ເວລາທີ່ບັນທຶກ') }}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ t('Time Logged') }}</p>
                         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                             {{ number_format($stats['total_hours_logged']) }}</p>
-                        <p class="text-xs text-gray-500 mt-1">{{ __('ຊົ່ວໂມງ') }}</p>
+                        <p class="text-xs text-gray-500 mt-1">{{ t('hours') }}</p>
                     </div>
                     <div class="bg-purple-100 dark:bg-purple-900 p-3 rounded-full">
                         <svg class="w-6 h-6 text-purple-600 dark:text-purple-300" fill="none" stroke="currentColor"
@@ -144,13 +144,13 @@
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ __('ງົບປະມານ') }}</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ t('Budget') }}</p>
                         <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                             {{ number_format($stats['total_expenses'] / 1000000, 1) }}M
                         </p>
                         <p class="text-xs {{ $project->is_over_budget ? 'text-red-600' : 'text-green-600' }} mt-1">
                             {{ $project->budget > 0 ? round(($stats['total_expenses'] / $project->budget) * 100) : 0 }}%
-                            {{ __('ຂອງ') }} {{ number_format($project->budget / 1000000, 1) }}M
+                            {{ t('of') }} {{ number_format($project->budget / 1000000, 1) }}M
                         </p>
                     </div>
                     <div class="bg-yellow-100 dark:bg-yellow-900 p-3 rounded-full">
@@ -172,10 +172,10 @@
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
                     <div class="p-5 border-b border-gray-200 dark:border-gray-700">
                         <div class="flex justify-between items-center">
-                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('ວຽກງານລ່າສຸດ') }}</h2>
+                            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('Latest work') }}</h2>
                             <a href="{{ route('projects.tasks.index', $project) }}"
                                 class="text-primary-600 hover:text-primary-700 text-sm font-medium">
-                                {{ __('ເບິ່ງທັງໝົດ') }} →
+                                {{ t('View All') }} →
                             </a>
                         </div>
                     </div>
@@ -202,7 +202,7 @@
                                         </h3>
                                         @if ($task->assignedEmployee)
                                             <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                                                {{ __('ມອບໝາຍໃຫ້') }}: {{ $task->assignedEmployee->first_name }}
+                                                {{ t('Assigned To') }}: {{ $task->assignedEmployee->first_name }}
                                                 {{ $task->assignedEmployee->last_name }}
                                             </p>
                                         @endif
@@ -216,7 +216,7 @@
                             </div>
                         @empty
                             <div class="p-8 text-center text-gray-500">
-                                {{ __('ຍັງບໍ່ມີວຽກງານ') }}
+                                {{ t('No tasks found') }}
                             </div>
                         @endforelse
                     </div>
@@ -225,14 +225,15 @@
                 <!-- Recent Activities / Comments -->
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm" x-data="commentSection()">
                     <div class="p-5 border-b border-gray-200 dark:border-gray-700">
-                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('ກິດຈະກຳຫຼ້າສຸດ') }}</h2>
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('Recent Activities') }}</h2>
                     </div>
 
                     <div class="p-5 space-y-4">
                         <template x-for="comment in comments" :key="comment.id">
                             <div class="flex gap-3">
                                 <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                                    <div
+                                        class="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
                                         <span class="text-xs font-medium text-primary-700 dark:text-primary-300"
                                             x-text="comment.user?.name?.substring(0, 2).toUpperCase()"></span>
                                     </div>
@@ -249,7 +250,7 @@
                                         <!-- Edit/Delete buttons (if owner or admin) -->
                                         <div x-show="canEditComment(comment)" class="flex gap-1">
                                             <button @click="editComment(comment)"
-                                                class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                                                class="text-xs text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <button @click="deleteComment(comment.id)"
@@ -267,11 +268,11 @@
                                         <div class="flex gap-2 mt-2">
                                             <button @click="updateComment(comment.id)"
                                                 class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-md">
-                                                {{ __('ບັນທຶກ') }}
+                                                {{ t('Update') }}
                                             </button>
                                             <button @click="cancelEdit()"
                                                 class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-xs rounded-md">
-                                                {{ __('ຍົກເລີກ') }}
+                                                {{ t('Cancel') }}
                                             </button>
                                         </div>
                                     </div>
@@ -286,7 +287,7 @@
 
                         <!-- Empty state -->
                         <div x-show="comments.length === 0" class="text-center text-gray-500 py-4">
-                            {{ __('ຍັງບໍ່ມີຄຳເຫັນ') }}
+                            {{ t('No comments found') }}
                         </div>
                     </div>
 
@@ -295,18 +296,16 @@
                         <form @submit.prevent="submitComment()">
                             <textarea x-model="newComment"
                                 class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-700 dark:text-white resize-none"
-                                rows="3"
-                                placeholder="{{ __('ເພີ່ມຄຳຄິດເຫັນ') }}..."
-                                required></textarea>
+                                rows="3" placeholder="{{ t('Add a comment') }}..." required></textarea>
                             <div class="flex justify-end mt-3">
-                                <button type="submit"
-                                    :disabled="submitting || !newComment.trim()"
+                                <button type="submit" :disabled="submitting || !newComment.trim()"
                                     class="px-4 py-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-sm rounded-lg transition-colors flex items-center gap-2">
                                     <i class="bi bi-send" x-show="!submitting"></i>
                                     <span x-show="submitting">
                                         <i class="bi bi-arrow-repeat animate-spin"></i>
                                     </span>
-                                    <span x-text="submitting ? '{{ __('ກຳລັງສົ່ງ') }}...' : '{{ __('ສົ່ງຄຳຄິດເຫັນ') }}'"></span>
+                                    <span
+                                        x-text="submitting ? '{{ t('Submitting') }}...' : '{{ t('Submit Comment') }}'"></span>
                                 </button>
                             </div>
                         </form>
@@ -318,12 +317,13 @@
             <div class="space-y-6">
                 <!-- Project Info -->
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ຂໍ້ມູນໂຄງການ') }}</h2>
+                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ t('Project Information') }}
+                    </h2>
 
                     <dl class="space-y-3 text-sm">
                         @if ($project->projectManager)
                             <div>
-                                <dt class="text-gray-600 dark:text-gray-400">{{ __('ຜູ້ຈັດການໂຄງການ') }}</dt>
+                                <dt class="text-gray-600 dark:text-gray-400">{{ t('Project Manager') }}</dt>
                                 <dd class="text-gray-900 dark:text-white font-medium mt-1">
                                     {{ $project->projectManager->first_name }} {{ $project->projectManager->last_name }}
                                 </dd>
@@ -331,28 +331,34 @@
                         @endif
 
                         <div>
-                            <dt class="text-gray-600 dark:text-gray-400">{{ __('ວັນເລີ່ມຕົ້ນ') }}</dt>
+                            <dt class="text-gray-600 dark:text-gray-400">{{ t('Start Date') }}</dt>
                             <dd class="text-gray-900 dark:text-white font-medium mt-1">
                                 {{ $project->start_date->format('d/m/Y') }}</dd>
                         </div>
 
                         <div>
-                            <dt class="text-gray-600 dark:text-gray-400">{{ __('ວັນສິ້ນສຸດ') }}</dt>
+                            <dt class="text-gray-600 dark:text-gray-400">{{ t('End Date') }}</dt>
                             <dd class="text-gray-900 dark:text-white font-medium mt-1">
                                 {{ $project->end_date->format('d/m/Y') }}</dd>
                         </div>
 
                         @if ($project->days_remaining !== null)
                             <div>
-                                <dt class="text-gray-600 dark:text-gray-400">{{ __('ເວລາທີ່ເຫຼືອ') }}</dt>
+                                <dt class="text-gray-600 dark:text-gray-400">{{ t('Time Remaining') }}</dt>
                                 <dd class="text-gray-900 dark:text-white font-medium mt-1">
-                                    @if ($project->days_remaining > 0)
-                                        {{ $project->days_remaining }} {{ __('ວັນ') }}
-                                    @elseif($project->days_remaining == 0)
-                                        {{ __('ມື້ນີ້') }}
+                                    @php
+                                        // ປ່ຽນໃຫ້ເປັນຈຳນວນຖ້ວນ (Round to nearest integer)
+                                        $days = round($project->days_remaining);
+                                    @endphp
+
+                                    @if ($days > 0)
+                                        {{ $days }} {{ t('Days') }}
+                                    @elseif($days == 0)
+                                        <span class="text-warning-600">{{ t('Today') }}</span>
                                     @else
-                                        <span class="text-red-600">{{ __('ເກີນກຳນົດ') }}
-                                            {{ abs($project->days_remaining) }} {{ __('ວັນ') }}</span>
+                                        <span class="text-danger-600 font-bold">
+                                            {{ t('Overdue') }} {{ abs($days) }} {{ t('Days') }}
+                                        </span>
                                     @endif
                                 </dd>
                             </div>
@@ -362,7 +368,7 @@
 
                 <!-- Team Members -->
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-5">
-                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ __('ທີມງານ') }}</h2>
+                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{{ t('Team Members') }}</h2>
 
                     <div class="space-y-3">
                         @forelse($project->activeTeamMembers as $member)
@@ -397,7 +403,7 @@
                                 </div>
                             </div>
                         @empty
-                            <p class="text-sm text-gray-500 text-center py-4">{{ __('ຍັງບໍ່ມີທີມງານ') }}</p>
+                            <p class="text-sm text-gray-500 text-center py-4">{{ t('No team members') }}</p>
                         @endforelse
                     </div>
                 </div>
@@ -410,7 +416,7 @@
                             <button @click="showAddForm = !showAddForm"
                                 class="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400">
                                 <i class="bi bi-plus-circle mr-1"></i>
-                                {{ __('ເພີ່ມ Milestone') }}
+                                {{ t('Add Milestone') }}
                             </button>
                         @endcan
                     </div>
@@ -421,11 +427,11 @@
                             <div class="space-y-3">
                                 <input type="text" x-model="newMilestone.name"
                                     class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white"
-                                    placeholder="{{ __('ຊື່ Milestone') }}" required>
+                                    placeholder="{{ t('Milestone Name') }}" required>
 
                                 <textarea x-model="newMilestone.description"
                                     class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white"
-                                    rows="2" placeholder="{{ __('ລາຍລະອຽດ') }}"></textarea>
+                                    rows="2" placeholder="{{ t('Description') }}"></textarea>
 
                                 <div class="grid grid-cols-2 gap-3">
                                     <input type="date" x-model="newMilestone.due_date"
@@ -434,21 +440,21 @@
 
                                     <select x-model="newMilestone.status"
                                         class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 dark:bg-gray-600 dark:text-white">
-                                        <option value="pending">{{ __('Pending') }}</option>
-                                        <option value="in_progress">{{ __('In Progress') }}</option>
-                                        <option value="completed">{{ __('Completed') }}</option>
+                                        <option value="pending">{{ t('Pending') }}</option>
+                                        <option value="in_progress">{{ t('In Progress') }}</option>
+                                        <option value="completed">{{ t('Completed') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="flex gap-2">
                                     <button type="submit" :disabled="submitting"
                                         class="px-4 py-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 text-white text-sm rounded-lg">
-                                        <span x-show="!submitting">{{ __('ບັນທຶກ') }}</span>
-                                        <span x-show="submitting">{{ __('ກຳລັງສົ່ງ') }}...</span>
+                                        <span x-show="!submitting">{{ t('Save') }}</span>
+                                        <span x-show="submitting">{{ t('Saving') }}...</span>
                                     </button>
                                     <button type="button" @click="cancelAddForm()"
                                         class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg">
-                                        {{ __('ຍົກເລີກ') }}
+                                        {{ t('Cancel') }}
                                     </button>
                                 </div>
                             </div>
@@ -479,11 +485,11 @@
                                     <div class="flex gap-2">
                                         <button @click="updateMilestone(milestone.id)"
                                             class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-md">
-                                            {{ __('ບັນທຶກ') }}
+                                            {{ t('Save') }}
                                         </button>
                                         <button @click="cancelEdit()"
                                             class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-xs rounded-md">
-                                            {{ __('ຍົກເລີກ') }}
+                                            {{ t('Cancel') }}
                                         </button>
                                     </div>
                                 </div>
@@ -499,7 +505,9 @@
                                             </svg>
                                         </template>
                                         <template x-if="milestone.status !== 'completed'">
-                                            <div class="w-5 h-5 border-2 border-gray-300 dark:border-gray-500 rounded-full"></div>
+                                            <div
+                                                class="w-5 h-5 border-2 border-gray-300 dark:border-gray-500 rounded-full">
+                                            </div>
                                         </template>
                                     </div>
                                     <div class="flex-1">
@@ -516,9 +524,11 @@
                                                 <template x-if="milestone.completion_percentage > 0">
                                                     <div class="mt-2">
                                                         <div class="flex items-center gap-2">
-                                                            <div class="flex-1 bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
+                                                            <div
+                                                                class="flex-1 bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
                                                                 <div class="bg-primary-600 h-1.5 rounded-full transition-all"
-                                                                    :style="`width: ${milestone.completion_percentage}%`"></div>
+                                                                    :style="`width: ${milestone.completion_percentage}%`">
+                                                                </div>
                                                             </div>
                                                             <span class="text-xs text-gray-600 dark:text-gray-400"
                                                                 x-text="`${milestone.completion_percentage}%`"></span>
@@ -529,7 +539,7 @@
                                             @can('update', $project)
                                                 <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <button @click="editMilestone(milestone)"
-                                                        class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                                                        class="text-xs text-primary-600 hover:text-primary-700 dark:text-primary-400">
                                                         <i class="bi bi-pencil"></i>
                                                     </button>
                                                     <button @click="deleteMilestone(milestone.id)"
@@ -546,7 +556,7 @@
 
                         <!-- Empty State -->
                         <div x-show="milestones.length === 0" class="text-center text-gray-500 py-4">
-                            {{ __('ຍັງບໍ່ມີ milestones') }}
+                            {{ t('No milestones yet') }}
                         </div>
                     </div>
                 </div>
@@ -574,8 +584,8 @@
                 canEditComment(comment) {
                     // User can edit if they own the comment or are admin/hr_manager
                     return comment.user_id === this.currentUserId ||
-                           this.userRoles.includes('admin') ||
-                           this.userRoles.includes('hr_manager');
+                        this.userRoles.includes('admin') ||
+                        this.userRoles.includes('hr_manager');
                 },
 
                 formatDate(dateString) {
@@ -588,7 +598,11 @@
                     if (diffInSeconds < 86400) return Math.floor(diffInSeconds / 3600) + ' ຊົ່ວໂມງກ່ອນ';
                     if (diffInSeconds < 604800) return Math.floor(diffInSeconds / 86400) + ' ມື້ກ່ອນ';
 
-                    return date.toLocaleDateString('lo-LA', { day: 'numeric', month: 'short', year: 'numeric' });
+                    return date.toLocaleDateString('lo-LA', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    });
                 },
 
                 async submitComment() {
@@ -597,7 +611,7 @@
                     this.submitting = true;
 
                     try {
-                        const response = await fetch('{{ route("projects.comments.store", $project) }}', {
+                        const response = await fetch('{{ route('projects.comments.store', $project) }}', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -640,7 +654,7 @@
                     if (!this.editCommentText.trim()) return;
 
                     try {
-                        const response = await fetch(`{{ route("projects.comments.index", $project) }}/${commentId}`, {
+                        const response = await fetch(`{{ route('projects.comments.index', $project) }}/${commentId}`, {
                             method: 'PUT',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -674,7 +688,7 @@
                     if (!confirm('ຕ້ອງການລຶບຄຳຄິດເຫັນນີ້ບໍ່?')) return;
 
                     try {
-                        const response = await fetch(`{{ route("projects.comments.index", $project) }}/${commentId}`, {
+                        const response = await fetch(`{{ route('projects.comments.index', $project) }}/${commentId}`, {
                             method: 'DELETE',
                             headers: {
                                 'X-CSRF-TOKEN': '{{ csrf_token() }}',
@@ -722,7 +736,11 @@
                 formatDate(dateString) {
                     if (!dateString) return '';
                     const date = new Date(dateString);
-                    return date.toLocaleDateString('lo-LA', { day: 'numeric', month: 'short', year: 'numeric' });
+                    return date.toLocaleDateString('lo-LA', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    });
                 },
 
                 async submitMilestone() {
@@ -731,7 +749,7 @@
                     this.submitting = true;
 
                     try {
-                        const response = await fetch('{{ route("projects.milestones.store", $project) }}', {
+                        const response = await fetch('{{ route('projects.milestones.store', $project) }}', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -789,15 +807,16 @@
                     if (!this.editMilestoneData.name.trim()) return;
 
                     try {
-                        const response = await fetch(`{{ route("projects.milestones.index", $project) }}/${milestoneId}`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                                'Accept': 'application/json'
-                            },
-                            body: JSON.stringify(this.editMilestoneData)
-                        });
+                        const response = await fetch(
+                            `{{ route('projects.milestones.index', $project) }}/${milestoneId}`, {
+                                method: 'PUT',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify(this.editMilestoneData)
+                            });
 
                         const data = await response.json();
 
@@ -820,13 +839,14 @@
                     if (!confirm('ຕ້ອງການລຶບ Milestone ນີ້ບໍ່?')) return;
 
                     try {
-                        const response = await fetch(`{{ route("projects.milestones.index", $project) }}/${milestoneId}`, {
-                            method: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                                'Accept': 'application/json'
-                            }
-                        });
+                        const response = await fetch(
+                            `{{ route('projects.milestones.index', $project) }}/${milestoneId}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                    'Accept': 'application/json'
+                                }
+                            });
 
                         const data = await response.json();
 

@@ -1,5 +1,4 @@
-<div data-task-id="<?php echo e($task->id); ?>" data-task-status="<?php echo e($task->status); ?>"
-    draggable="true"
+<div data-task-id="<?php echo e($task->id); ?>" data-task-status="<?php echo e($task->status); ?>" draggable="true"
     @dragstart="$event.dataTransfer.setData('text/plain', $el.dataset.taskId); $el.classList.add('opacity-50')"
     @dragend="$el.classList.remove('opacity-50')"
     class="task-card bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-move border border-gray-200 dark:border-gray-600">
@@ -35,7 +34,7 @@
     <?php if($task->assignedEmployee): ?>
         <div class="flex items-center gap-2 mb-3">
             <div
-                class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-medium shadow-sm">
+                class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-medium shadow-sm">
                 
                 <?php
                     $firstName = $task->assignedEmployee->first_name;
@@ -60,7 +59,8 @@
                 <span><?php echo e($task->progress_percentage); ?>%</span>
             </div>
             <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
-                <div class="bg-primary-600 h-1.5 rounded-full transition-all" style="width: <?php echo e($task->progress_percentage); ?>%"></div>
+                <div class="bg-primary-600 h-1.5 rounded-full transition-all"
+                    style="width: <?php echo e($task->progress_percentage); ?>%"></div>
             </div>
         </div>
     <?php endif; ?>

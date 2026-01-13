@@ -588,4 +588,196 @@ return [
     'Leave type updated successfully' => 'Leave type updated successfully',
     'Leave type deleted successfully' => 'Leave type deleted successfully',
     'Cannot delete leave type that has associated leave requests' => 'Cannot delete leave type that has associated leave requests',
+
+    // ============================================================================
+    // Warehouse Management System
+    // ============================================================================
+
+    // Navigation & Menu
+    'Warehouse Management System' => 'Warehouse Management System',
+    'Warehouses' => 'Warehouses',
+    'Warehouse' => 'Warehouse',
+    'Inventory' => 'Inventory',
+    'Stock Movements' => 'Stock Movements',
+    'Stock Adjustments' => 'Stock Adjustments',
+    'Warehouse Reports' => 'Warehouse Reports',
+
+    // Page Titles
+    'Warehouse Management' => 'Warehouse Management',
+    'Manage all warehouses' => 'Manage all warehouses',
+    'Create Warehouse' => 'Create Warehouse',
+    'Edit Warehouse' => 'Edit Warehouse',
+    'View Warehouse' => 'View Warehouse',
+    'Delete Warehouse' => 'Delete Warehouse',
+    'Add a new warehouse to the system.' => 'Add a new warehouse to the system.',
+    'Back to Warehouses' => 'Back to Warehouses',
+
+    // Warehouse Types
+    'Main Warehouse' => 'Main Warehouse',
+    'Branch Warehouse' => 'Branch Warehouse',
+    'Transit Warehouse' => 'Transit Warehouse',
+    'Returns Warehouse' => 'Returns Warehouse',
+    'Main' => 'Main',
+    'Branch' => 'Branch',
+    'Transit' => 'Transit',
+    'Returns' => 'Returns',
+
+    // Warehouse Fields
+    'Warehouse Code' => 'Warehouse Code',
+    'Warehouse Name English' => 'Warehouse Name (English)',
+    'Warehouse Name (Lao)' => 'Warehouse Name (Lao)',
+    'Warehouse Type' => 'Warehouse Type',
+    'Warehouse Manager' => 'Warehouse Manager',
+    'Main company warehouse' => 'Main company warehouse',
+    'Basic Information' => 'Basic Information',
+    'Location' => 'Location',
+    'Contact Information' => 'Contact Information',
+    'Province' => 'Province',
+    'District' => 'District',
+    'Address' => 'Address',
+    'Phone' => 'Phone',
+    'Email' => 'Email',
+
+    // Capacity Management
+    'Capacity' => 'Capacity',
+    'Capacity Usage' => 'Capacity Usage',
+    'Total Capacity' => 'Total Capacity',
+    'Used Capacity' => 'Used Capacity',
+    'Available Capacity' => 'Available Capacity',
+    'Capacity (m²)' => 'Capacity (m²)',
+
+    // Warehouse Status
+    'Active' => 'Active',
+    'Inactive' => 'Inactive',
+    'Maintenance' => 'Maintenance',
+
+    // Statistics & Metrics
+    'Statistics' => 'Statistics',
+    'Total Locations' => 'Total Locations',
+    'Active Locations' => 'Active Locations',
+    'Total Inventory Items' => 'Total Inventory Items',
+    'Total Inventory Value' => 'Total Inventory Value',
+    'Low Stock Items' => 'Low Stock Items',
+    'Low Stock Alerts' => 'Low Stock Alerts',
+    'Expiring Soon' => 'Expiring Soon',
+    'Expiring Products' => 'Expiring Products',
+
+    // Warehouse Locations
+    'Warehouse Locations' => 'Warehouse Locations',
+    'Location Code' => 'Location Code',
+    'Location Name' => 'Location Name',
+    'Location Type' => 'Location Type',
+    'Aisle' => 'Aisle',
+    'Rack' => 'Rack',
+    'Shelf' => 'Shelf',
+    'Bin' => 'Bin',
+
+    // Inventory Management
+    'Inventory Management' => 'Inventory Management',
+    'Inventory Items' => 'Inventory Items',
+    'Inventory Item' => 'Inventory Item',
+    'Available Quantity' => 'Available Quantity',
+    'Reserved Quantity' => 'Reserved Quantity',
+    'Minimum Stock Level' => 'Minimum Stock Level',
+    'Reorder Level' => 'Reorder Level',
+    'Unit Cost' => 'Unit Cost',
+    'Total Value' => 'Total Value',
+    'Batch Number' => 'Batch Number',
+    'Serial Number' => 'Serial Number',
+    'Expiry Date' => 'Expiry Date',
+    'Manufacturing Date' => 'Manufacturing Date',
+
+    // Stock Movements
+    'Stock Movement' => 'Stock Movement',
+    'Movement Type' => 'Movement Type',
+    'Movement Number' => 'Movement Number',
+    'Movement Date' => 'Movement Date',
+    'From Warehouse' => 'From Warehouse',
+    'To Warehouse' => 'To Warehouse',
+    'From Location' => 'From Location',
+    'To Location' => 'To Location',
+    'Quantity' => 'Quantity',
+    'Reason' => 'Reason',
+    'Reference Number' => 'Reference Number',
+    'Approved By' => 'Approved By',
+    'Approved At' => 'Approved At',
+    'Completed At' => 'Completed At',
+
+    // Movement Types
+    'Inbound' => 'Inbound',
+    'Outbound' => 'Outbound',
+    'Transfer' => 'Transfer',
+    'Adjustment' => 'Adjustment',
+    'Return' => 'Return',
+
+    // Stock Adjustments
+    'Stock Adjustment' => 'Stock Adjustment',
+    'Adjustment Number' => 'Adjustment Number',
+    'Adjustment Type' => 'Adjustment Type',
+    'Adjustment Reason' => 'Adjustment Reason',
+    'Increase' => 'Increase',
+    'Decrease' => 'Decrease',
+    'Physical Count' => 'Physical Count',
+    'Damage' => 'Damage',
+    'Lost' => 'Lost',
+    'Found' => 'Found',
+
+    // Reports
+    'Reports' => 'Reports',
+    'Stock Summary' => 'Stock Summary',
+    'Stock Valuation' => 'Stock Valuation',
+    'Movement History' => 'Movement History',
+    'Low Stock Report' => 'Low Stock Report',
+    'Expiring Products Report' => 'Expiring Products Report',
+    'Warehouse Capacity Report' => 'Warehouse Capacity Report',
+
+    // Actions & Buttons
+    'View' => 'View',
+    'Edit' => 'Edit',
+    'Delete' => 'Delete',
+    'Save' => 'Save',
+    'Cancel' => 'Cancel',
+    'Search' => 'Search',
+    'Filter' => 'Filter',
+    'Clear' => 'Clear',
+    'Export' => 'Export',
+    'Print' => 'Print',
+    'Select' => 'Select',
+    'None' => 'None',
+    'Type' => 'Type',
+    'Status' => 'Status',
+    'All' => 'All',
+    'Description' => 'Description',
+    'Notes' => 'Notes',
+    'Created At' => 'Created At',
+    'Updated At' => 'Updated At',
+    'Created By' => 'Created By',
+    'Updated By' => 'Updated By',
+
+    // Empty States
+    'No warehouses found' => 'No warehouses found',
+    'There are no warehouses to display. Please create a new warehouse to get started.' => 'There are no warehouses to display. Please create a new warehouse to get started.',
+    'No inventory items found' => 'No inventory items found',
+    'No stock movements found' => 'No stock movements found',
+    'No adjustments found' => 'No adjustments found',
+
+    // Success Messages
+    'Warehouse created successfully' => 'Warehouse created successfully',
+    'Warehouse updated successfully' => 'Warehouse updated successfully',
+    'Warehouse deleted successfully' => 'Warehouse deleted successfully',
+    'Stock movement created successfully' => 'Stock movement created successfully',
+    'Stock adjustment created successfully' => 'Stock adjustment created successfully',
+
+    // Error Messages
+    'Cannot delete warehouse with existing inventory' => 'Cannot delete warehouse with existing inventory',
+    'Warehouse not found' => 'Warehouse not found',
+    'Invalid warehouse code' => 'Invalid warehouse code',
+    'Warehouse code already exists' => 'Warehouse code already exists',
+
+    // Validation Messages
+    'The warehouse code is required' => 'The warehouse code is required',
+    'The warehouse name is required' => 'The warehouse name is required',
+    'The warehouse type is required' => 'The warehouse type is required',
+    'The address is required' => 'The address is required',
+    'The quantity must be greater than zero' => 'The quantity must be greater than zero',
 ];
